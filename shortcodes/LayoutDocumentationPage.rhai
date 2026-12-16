@@ -83,7 +83,7 @@ fn template(context, props, content) {
             </h1>
             {content}
           </div>
-          <p class="article-feedback">Have a question? <a href="https://discord.gg/92x3Z8a4gj">Ask us on Discord</a> or <a href={`https://github.com/intentee/paddler.intentee.com/edit/master/content/${context.reference.basename}.md`}>suggest an edit on GitHub</a>.</p>
+          <p class="article-feedback">Have a question? <a href="https://discord.gg/92x3Z8a4gj">Ask us on Discord</a> or <a href={`https://github.com/intentee/paddler.intentee.com/edit/main/content/${context.reference.basename}.md`}>suggest an edit on GitHub</a>.</p>
           <div class="documentation-page__related-pages">
             {
               let prev = menu_hierarchy.before(context.reference.basename);
