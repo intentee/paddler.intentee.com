@@ -1,7 +1,7 @@
 +++
 description = "GET /api/v1/agents/stream - Get the list of all currently registered agents in a form of a stream of server sent events (SSE)."
 layout = "LayoutDocumentationPage"
-title = "Get agents stream"
+title = "Stream agent status"
 
 [[collection]]
 after = "api/management-service/get-agents"
@@ -9,9 +9,7 @@ name = "api_pages"
 parent = "api/management-service/index"
 +++
 
-Similarly to the `/api/v1/agents`, this endpoint gives you the list of all agents but in a form of a stream of [server sent events (SSE)](https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events). 
-
-It sends a new event every time something changes in an agent (for example, when the number of busy slots is changed or there is a new issue, etc.). 
+Receive the same data as [Get agents](api/management-service/get-agents) as a stream of [server-sent events](https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events). Watch this stream to update a dashboard when slots become busy or an agent reports an issue.
 
 ## Endpoint
 

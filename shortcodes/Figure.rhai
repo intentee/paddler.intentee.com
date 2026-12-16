@@ -6,7 +6,7 @@ fn template(context, props, content) {
       <a
         href={asset_path}
         target="_blank"
-      ><img alt={props.alt} src={asset_path} /></a>
+      ><img width={props.width} height={props.height} alt={props.alt} src={asset_path} /></a>
       <figcaption>{props.alt}</figcaption>
     </figure>
   }

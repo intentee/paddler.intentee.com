@@ -2,7 +2,7 @@
 description = "List of Compatibility Services endpoints."
 layout = "LayoutDocumentationPage"
 render = false
-title = "Compatibility Services"
+title = "Compatibility services"
 
 [[collection]]
 after = "api/management-service/index"

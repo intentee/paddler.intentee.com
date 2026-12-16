@@ -1,6 +1,6 @@
 /* Syntect classes for the light code surface. */
 .code .comment {
-  color: #4d6656;
+  color: #66595c;
 }
 .code :is(.keyword, .storage, .markup.changed, .markup.italic) {
   color: #853563;
@@ -28,7 +28,7 @@
   color: #11616c;
 }
 .code :is(.punctuation, .keyword.operator) {
-  color: #424f49;
+  color: #52474b;
 }
 .code .invalid.illegal {
   background: #9f303c;

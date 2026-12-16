@@ -9,14 +9,14 @@ name = "api_pages"
 parent = "api/management-service/index"
 +++
 
-This endpoint allows you to scrape reporting metrics about your current Paddler setup in Prometheus format.
+Scrape cluster metrics from the management service in Prometheus format.
 
 The following metrics are available:
 - `paddler_slots_processing` - the number of slots currently processing requests
-- `paddler_slots_total` - number of total available slots
-- `paddler_requests_buffered` - the number of requests currently buffered
+- `paddler_slots_total` - the total number of slots, including busy ones
+- `paddler_requests_buffered` - the number of requests waiting in the queue
 
-You can read more about the metrics in the [Reporting metrics](docs/starting-out/reporting-metrics) article.
+You can read more about the metrics in the [Monitor capacity](docs/starting-out/reporting-metrics) article.
 
 ## Endpoint
 

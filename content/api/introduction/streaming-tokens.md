@@ -26,7 +26,7 @@ const response = await fetch('http://127.0.0.1:8061/api/v1/continue_from_convers
         enable_thinking: false,
         max_tokens: 100,
         conversation_history: [
-            { role: 'user', content: 'Tell me a story about a cat.' }
+            { role: 'user', content: 'What is the capital of Poland?' }
         ]
     })
 });
@@ -59,6 +59,10 @@ for await (const message of messages(response.body)) {
         break;
     }
 
+    if (result.ToolCallParsed) {
+        console.log('Parsed tool calls:', result.ToolCallParsed);
+        continue;
+    }
     const kind = tokenKinds.find(key => key in result);
     if (!kind) throw new Error(JSON.stringify(result));
     console.log(kind, result[kind]);

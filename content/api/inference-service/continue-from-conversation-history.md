@@ -35,17 +35,17 @@ Path: /api/v1/continue_from_conversation_history
 
 ### Parameters
 
-#### `add_generation_prompt`
+#### add_generation_prompt
 
 Whether to append the opened `assistant` prompt to the conversation history.
 
 
-#### `conversation_history` 
+#### conversation_history
 
 Array of all the previous conversation messages.
 
 
-#### `enable_thinking`
+#### enable_thinking
 
 Set this to `true` for thinking mode if the model and its chat template support it. For subsequent turns, keep the previous assistant message in the format expected by that template. For example, a template that expects inline `&lt;think&gt;` tags can receive this history:
 
@@ -64,14 +64,22 @@ Set this to `true` for thinking mode if the model and its chat template support 
 
 Each message has a `role` and `content`. There is no separate `thinking` field.
 
-#### `grammar`
+#### grammar
 
-Optional grammar that constrains the model output. When set, the model can only generate tokens that keep the output valid against the grammar. Two formats are supported: `gbnf` and `json_schema`. See [Using grammars](docs/starting-out/using-grammars) for details.
+Optional grammar that constrains the model output. When set, the model can only generate tokens that keep the output valid against the grammar. Two formats are supported: `gbnf` and `json_schema`. See [Constrain output with grammars](docs/starting-out/using-grammars) for details.
 
 Cannot be used together with `enable_thinking: true`.
 
 
-#### `max_tokens`
+#### tools
+
+Optional array of functions the model can request. Each entry describes a function and its parameter schema. Your application executes the function.
+
+#### parse_tool_calls
+
+Optional boolean, default `false`. Set it to `true` with `tools` to receive [parsed calls and validation results](docs/starting-out/using-function-calling).
+
+#### max_tokens
 
 Maximum number of tokens to generate in the response. This is a hard limit; use it as a failsafe to prevent the model from generating too many tokens.
 
@@ -79,7 +87,7 @@ Maximum number of tokens to generate in the response. This is a hard limit; use 
 
 ### Success
 
-The response body is a stream of JSON objects, one per generated token. The inner key under `GeneratedToken` tells you what kind of token it is: `ContentToken` for the visible answer, `ReasoningToken` for thinking output (when `enable_thinking` is on), `ToolCallToken` for function-call output, or `UndeterminableToken` for generated text the classifier couldn't assign to one of those categories.
+The response is a stream of JSON objects, one per line. With parsing enabled, handle `ToolCallParsed` and any tool validation errors alongside token messages. The inner key under `GeneratedToken` tells you what kind of token it is: `ContentToken` for the visible answer, `ReasoningToken` for thinking output (when `enable_thinking` is on), `ToolCallToken` for function-call output, or `UndeterminableToken` for generated text the classifier couldn't assign to one of those categories.
 
 ```JSON
 {
@@ -126,19 +134,21 @@ The stream ends with a single `Done` message that carries the token usage for th
 
 ### Error
 
-In case of an error, the response will be:
+Check the HTTP status before reading the stream. For example, a cluster configured for embeddings returns `501` for a chat request. Once the stream starts, check each line for `Error`. This example shows a request that waited too long for a free slot.
 
 ```JSON
 {
     "Error": {
         "request_id": "123456",
         "error": {
-            "code": 123,
-            "description": "Meaningful error message"
+            "code": 504,
+            "description": "Waiting for available slot timed out"
         }
     }
 }
 ```
+
+A reply that stops before `Done` is incomplete. See [failed requests and timeouts](docs/troubleshooting/requests).
 
 ## Sending requests with function calling
 
@@ -249,7 +259,7 @@ To constrain the response, pass a grammar in the optional `grammar` parameter. S
 }
 ```
 
-See [Using grammars](docs/starting-out/using-grammars) for the full description of both formats and the error cases.
+See [Constrain output with grammars](docs/starting-out/using-grammars) for the full description of both formats and the error cases.
 
 ## Sending requests with images
 

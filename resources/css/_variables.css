@@ -1,11 +1,17 @@
 :root {
-  --ink: #192e24;
-  --green: #286044;
-  --muted: #506458;
-  --paper: #fcfbf6;
-  --sage: #e8f0e6;
-  --rule: #d8e1d6;
-  --display: "Instrument Serif", Georgia, serif;
+  --ink: #191719;
+  --berry: #c42d64;
+  --lemon: #ffff55;
+  --lilac: #dcd3ff;
+  --apricot: #ffd3b6;
+  --blue: #cde9f8;
+  --linen: #faf0e6;
+  --accent: #9f204d;
+  --muted: #554e50;
+  --paper: #fffdf8;
+  --tint: #f7e9ea;
+  --rule: #d8d1ca;
+  --display: Inter, sans-serif;
   --mono: "Noto Sans Mono", ui-monospace, "DejaVu Sans Mono", monospace;
   --header: 4.75rem;
   --menu: 0rem;

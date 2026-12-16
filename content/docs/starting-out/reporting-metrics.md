@@ -1,50 +1,32 @@
 +++
 description = "Monitor the number of slots currently processing requests, total available slots, and buffered requests by scraping the Prometheus endpoint or pushing metrics to your StatsD server."
 layout = "LayoutDocumentationPage"
-title = "Reporting metrics"
+title = "Monitor capacity"
 
 [[collection]]
-after = "docs/starting-out/managing-paddler-through-api"
+after = "docs/starting-out/running-the-balancer-with-state-database"
 name = "documentation_pages"
-parent = "docs/starting-out/index"
+parent = "docs/paddler-in-your-project/index"
 +++
 
-Paddler provides reporting metrics to help you monitor your setup. You can either scrape the `/metrics` endpoint to obtain metrics in the Prometheus format, or ask Paddler to push StatsD metrics to a given address.
+With [two agents and four slots each](docs/starting-out/multi-agent-fleet), seven busy slots leave room for one more request. Once all eight are busy, watch how many requests wait in the queue and how quickly it drains.
+
+Scrape the management service with Prometheus or send gauges to StatsD.
 
 ## Provided metrics
 
-You can obtain the following metrics:
+On your local cluster, run `curl -sS http://127.0.0.1:8060/metrics` and look for these gauges.
+
 - `paddler_slots_processing` - the number of slots currently processing requests
-- `paddler_slots_total` - number of total available slots
-- `paddler_requests_buffered` - the number of requests currently buffered
+- `paddler_slots_total` - the total number of slots, including busy ones
+- `paddler_requests_buffered` - the number of requests waiting in the queue
 
-### Metrics prefix
+## Prometheus
 
-By default, Paddler reports the metrics with the `paddler_` prefix, but you can change this prefix when running the balancer with the `--statsd-prefix` flag. 
+Point Prometheus at [`/metrics`](api/management-service/get-metrics) on your balancer's management address. Restrict access to trusted hosts.
 
-For example, if you set the prefix to `foo_` running this command:
-```bash
-paddler balancer --inference-addr 127.0.0.1:8061 --management-addr 127.0.0.1:8060 --statsd-prefix foo_
-```
+## StatsD
 
-you will receive the following:
-- `foo_slots_processing`
-- `foo_slots_total`
-- `foo_requests_buffered`
+To send gauges to a StatsD collector, append `--statsd-addr 127.0.0.1:8125` to your existing balancer command, replacing the address with your collector's. Keep all other flags. [Save your settings](docs/starting-out/running-the-balancer-with-state-database) before you restart.
 
-## Prometheus format metrics
-
-Paddler exposes the [Get metrics](api/management-service/get-metrics) endpoint you can scrape to obtain metrics in the Prometheus format.
-
-```
-Method: GET
-Path: /metrics
-```
-
-## StatsD metrics
-
-If enabled, Paddler will send metrics to your StatsD server as gauge values. You can enable this when running the balancer with the `--statsd-addr` flag, for example:
-
-```bash
-paddler balancer --inference-addr 127.0.0.1:8061 --management-addr 127.0.0.1:8060 --statsd-addr 127.0.0.1:8125
-```
+The default prefix is `paddler_`. Add `--statsd-prefix foo_` to use `foo_slots_processing`, `foo_slots_total` and `foo_requests_buffered` instead.

@@ -26,3 +26,5 @@ It is exposed by the following services:
 ## Response
 
 Returns `200 OK` with the plain-text body `OK`.
+
+To see whether a specific model can serve requests, [check the agents and send a test request](docs/troubleshooting/readiness).

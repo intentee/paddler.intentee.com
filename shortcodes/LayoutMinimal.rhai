@@ -1,6 +1,10 @@
 fn template(context, props, content) {
   context.assets.add("resources/css/layout-minimal.css");
 
+  if context.is_current_page("index") || context.belongs_to("documentation_pages") || context.belongs_to("api_pages") {
+    context.assets.add("resources/ts/global-code.ts");
+  }
+
   if context.is_watching {
     context.assets.add("resources/ts/global-live-reload.ts");
   }
@@ -14,7 +18,7 @@ fn template(context, props, content) {
 
         <meta charset="UTF-8">
         <meta name="description" content={if context.front_matter.description.is_empty() {
-          "Open-source LLMOps platform for hosting and scaling AI in your own infrastructure."
+          "Run GGUF models on your own CPUs and GPUs with Paddler, an open-source LLM inference server and load balancer."
         } else {
           context.front_matter.description
         }}>
@@ -39,7 +43,7 @@ fn template(context, props, content) {
           <nav class="page-navigation" aria-label="Main">
             <div class="page-navigation__track">
               <a class="page-navigation__link page-navigation__link--site-name" href={context.link_to("index")}>
-                Paddler
+                Paddler <span aria-hidden="true">🏓</span>
               </a>
               <a
                 class={clsx(#{
@@ -58,6 +62,15 @@ fn template(context, props, content) {
                 href={context.link_to("#api-initial-page")}
               >
                 API
+              </a>
+              <a
+                class={clsx(#{
+                  "page-navigation__link": true,
+                  "page-navigation__link--active": context.is_current_page("community"),
+                })}
+                href={context.link_to("community")}
+              >
+                Community
               </a>
               <a
                 class={clsx(#{

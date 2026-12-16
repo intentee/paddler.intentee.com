@@ -1,8 +1,8 @@
 +++
-description = "Learn how to use Paddler depending on your use case (whether you're deploying models on your own servers or obtaining tokens and embeddings in your project)."
+description = "Deploy agents, manage models and monitor capacity."
 layout = "LayoutDocumentationPage"
 render = false
-title = "Paddler in your project"
+title = "Run a cluster"
 
 [[collection]]
 after = "docs/starting-out/index"

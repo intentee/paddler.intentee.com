@@ -1,19 +1,19 @@
 +++
 description = "Start or join a local AI cluster with Paddler's desktop app."
 layout = "LayoutDocumentationPage"
-title = "Introduction"
+title = "About the desktop app"
 
 [[collection]]
 name = "documentation_pages"
 parent = "docs/desktop-app/index"
 +++
 
-Paddler comes in two versions: a command-line interface for infrastructure use, and a desktop application for more casual use cases, like using multiple laptops and PCs in a local AI cluster or setting up an office-wide company second brain, without using a console.
-
+Use the desktop app to start a cluster or join one without a terminal. You can try it on one computer or share the work across machines on a trusted network.
 
 <Figure 
     alt="The home screen of Paddler's desktop application"
     src="resources/media/desktop-app/home-screen.avif"
+    width="1824" height="1368"
 />
 
 ## Example use cases
@@ -24,7 +24,7 @@ For example, in an office, one person can act as the cluster manager while their
 
 ## The desktop app is still in beta :)
 
-<Note>
+<Note type="tip">
     Paddler's desktop application is still in beta. Things mostly work, but you may run into bugs or rough edges as we keep improving it.
     
     If you have feedback, want to contribute, or have ideas for what we should build next, we'd love to hear from you. Feel free to open an issue, send a pull request, or reach out to us in any other way on our [GitHub repository](https://github.com/intentee/paddler).

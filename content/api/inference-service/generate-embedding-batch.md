@@ -38,14 +38,14 @@ Path: /api/v1/generate_embedding_batch
 
 ### Parameters
 
-#### `input_batch`
+#### input_batch
 
 An array of objects, each containing an ID and content for which the embedding should be generated.
 
 The ID will let you later match each generated embedding with its original content.
 
 
-#### `normalization_method` 
+#### normalization_method
 
 This is how Paddler normalizes the generated embedding before it's sent back to you. Possible values are:
 - `"L2"`
@@ -80,7 +80,7 @@ The example vector is shortened to two values for readability.
 }
 ```
 
-The last token that ends the stream is:
+The final message marks the end of the batch.
 
 ```JSON
 {
@@ -96,4 +96,4 @@ The last token that ends the stream is:
 
 ### Error
 
-You need to have the `enable_embeddings` option enabled when sending the request. If not enabled, you will get the [501 error (Not Implemented)](https://http.cat/status/501).
+If the cluster is in chat mode, the request returns `501 Not Implemented`. [Enable embeddings](docs/internals/how-to-enable-embeddings) and retry after the model loads.

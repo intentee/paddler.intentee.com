@@ -9,11 +9,9 @@ name = "api_pages"
 parent = "api/management-service/index"
 +++
 
-This endpoint returns the balancer's **applicable state**, the [desired state](api/management-service/get-balancer-desired-state) after it has been resolved into exactly what the balancer instructs the agents to apply.
+The **applicable state** is the configuration the balancer sends to agents. Check [agent status](api/management-service/get-agents) to see whether they have applied it.
 
-It differs from the desired state in one way: the desired state carries a separate `use_chat_template_override` flag alongside `chat_template_override`. 
-
-The applicable state resolves that flag: if `use_chat_template_override` was `true`, the applicable `chat_template_override` holds your template; if it was `false`, it is `null` and the agents use the model's built-in template. The `use_chat_template_override` field itself is therefore not present here. All other fields (`inference_parameters`, `model`, `multimodal_projection`) are unchanged.
+The balancer resolves the [desired state's](api/management-service/get-balancer-desired-state) `use_chat_template_override` flag. When enabled, `chat_template_override` contains your template. Otherwise it is `null` and the model supplies the template. The flag itself is omitted. The model, multimodal projection and inference parameters stay the same.
 
 ## Endpoint
 

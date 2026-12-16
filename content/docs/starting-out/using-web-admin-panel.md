@@ -1,15 +1,15 @@
 +++
-description = "Start Paddler's balancer with a web admin panel. Navigate to the panel in a web browser and use it to monitor your Paddler setup, change models, apply custom chat templates, customize inference parameters, and test the inference through a chat UI."
+description = "Monitor agents, choose a model and test a prompt in the Paddler web admin panel."
 layout = "LayoutDocumentationPage"
-title = "Using the web admin panel"
+title = "Explore the dashboard"
 
 [[collection]]
 after = "docs/starting-out/set-up-a-basic-llm-cluster"
 name = "documentation_pages"
-parent = "docs/starting-out/index"
+parent = "docs/introduction/index"
 +++
 
-Paddler comes with a built-in web admin panel that offers a convenient way to manage your Paddler cluster and understand its status. It gives an overview of all of your agents and other services running in the cluster, allows you to select the model and manage the inference parameters, and provides a chat interface to easily test your setup.
+Use the web admin panel to see which agents are connected, choose a model and send a test prompt.
 
 ## Enabling the web admin panel
 
@@ -28,16 +28,16 @@ The web admin panel consists of the following sections:
 <Figure 
     alt="Paddler dashboard"
     src="resources/media/using-web-admin-panel/paddler-dashboard.avif"
+    width="2316" height="773"
 />
 
-This is the main page that gives you an overview of your cluster, including all of the agents you started. Specifically, you will see:
+Check the Dashboard for the following information.
 
-- The current address and port of the inference service (used by applications that connect to it to obtain tokens or embeddings)
-- The current address and port of the management service (which controls the whole Paddler setup)
-- The status of the buffer, including how many requests are currently in the buffer, the maximum number of requests the buffer can take, and the maximum time each individual request can stay in the buffer before it times out. Buffering requests is an important feature of Paddler, discussed in more detail in the [Buffering requests](docs/internals/buffered-requests) page.
-- A list of all agents currently connected to the management service, including their names, the number of slots, and the model and its metadata.
+- The inference address for applications and the management address for agents.
+- **Buffered requests** shows how many requests are [waiting in the queue](docs/internals/buffered-requests), the queue limit and the maximum wait.
+- Each connected agent's name, slots and model.
 
-<Note>
+<Note type="tip">
     The Dashboard updates live. Watch the number of busy slots and queued requests as you send prompts.
 </Note>
 
@@ -46,6 +46,7 @@ Once you have a model added, you will also see the model name and its metadata n
 <Figure 
     alt="Model's metadata"
     src="resources/media/using-web-admin-panel/paddler-model-metadata.avif"
+    width="2008" height="1928"
 />
 
 If the model you're using contains a chat template, you can preview the template's content by clicking the "Chat template" button inside the model metadata dialog.
@@ -53,6 +54,7 @@ If the model you're using contains a chat template, you can preview the template
 <Figure 
     alt="Model's chat template"
     src="resources/media/using-web-admin-panel/paddler-model-chat-template.avif"
+    width="2008" height="1930"
 />
 
 Finally, if there are any issues with processing the requests, you see an "Issues" button next to the affected agent. Clicking it gives you more info you can use to troubleshoot the problem.
@@ -60,6 +62,7 @@ Finally, if there are any issues with processing the requests, you see an "Issue
 <Figure 
     alt="Issues"
     src="resources/media/using-web-admin-panel/paddler-issues.avif"
+    width="1256" height="648"
 />
 
 
@@ -68,6 +71,7 @@ Finally, if there are any issues with processing the requests, you see an "Issue
 <Figure 
     alt="Model section"
     src="resources/media/using-web-admin-panel/paddler-model.avif"
+    width="2938" height="3172"
 />
 
 If you’re trying Paddler for the first time, [load the small Qwen model from the basic cluster guide](docs/starting-out/set-up-a-basic-llm-cluster).
@@ -76,18 +80,14 @@ Paddler uses llama.cpp internally, so it supports all models in the GGUF format 
 You can point to a model in three ways: a Hugging Face file URL, a direct download (`http(s)`) URL, or a local file on the agent's machine, for example `agent:///path/to/your/model.gguf`. 
 If your model supports vision, you can also provide a multimodal projection file to enable [adding images in conversations](docs/starting-out/using-multimodal-models).
 
-You also need to tell Paddler how to find the chat template for the model. 
-You can either use a model that already provides the template, or you can add your own template when applying the model. 
-Either way, properly configured chat templates determine whether the model produces meaningful responses.
-
-Finally, Paddler allows you to customize the inference parameters for your model. 
-
+Use the model's [chat template](docs/internals/chat-templates) or supply your own. You can also adjust the [inference parameters](docs/starting-out/inference-parameters) here.
 
 ### Prompt
 
 <Figure 
     alt="Prompt section"
     src="resources/media/using-web-admin-panel/paddler-prompt.avif"
+    width="3446" height="1992"
 />
 
-This section gives you a convenient GUI to test your Paddler cluster by sending actual inference requests. Open the Prompt section in one browser tab and the Dashboard in another. Send requests from the Prompt section, then watch the Dashboard process them in real-time.
+Open **Prompt** in one tab and **Dashboard** in another. Send a question and watch the busy slot count change. If the reply never starts, [check the model and the queue](docs/troubleshooting/requests).

@@ -1,11 +1,12 @@
 +++
 description = "Learn how to use OpenCode with a Paddler cluster"
 layout = "LayoutDocumentationPage"
-title = "OpenCode"
+title = "Connect OpenCode"
 
 [[collection]]
+after = "docs/migrating-to-paddler/openai-compatibility"
 name = "documentation_pages"
-parent = "docs/third-part-tools-support/index"
+parent = "docs/starting-out/index"
 +++
 
 OpenCode works with any OpenAI-compatible API, so it can use your Paddler cluster as its model provider.
@@ -18,8 +19,11 @@ OpenCode connects through Paddler's [OpenAI compatibility](docs/migrating-to-pad
 paddler balancer \
     --compat-openai-addr 127.0.0.1:8070 \
     --inference-addr 127.0.0.1:8061 \
-    --management-addr 127.0.0.1:8060
+    --management-addr 127.0.0.1:8060 \
+    --web-admin-panel-addr 127.0.0.1:8062
 ```
+
+If you already have a local balancer, [save its settings](docs/starting-out/running-the-balancer-with-state-database) and stop it before using the command above. Start an agent as shown in [Run your first model](docs/starting-out/set-up-a-basic-llm-cluster).
 
 ## Load a model that supports tool calling
 
@@ -53,7 +57,7 @@ Paddler is not one of OpenCode's built-in providers, so you need to add it as a 
 A few things about this configuration:
 
 - `baseURL` is the address you passed to `--compat-openai-addr`, with `/v1` at the end.
-- The model id is only a label. Paddler ignores the model name in a request and routes it to whatever model your cluster currently has loaded, so it does not need to change when you [swap models](docs/starting-out/model-swapping).
+- The [model ID is a label](api/compatibility-services/openai). The cluster serves the model you selected in Paddler.
 
 You can find more information about adding a custom provider in [OpenCode's documentation](https://opencode.ai/docs/providers/#custom-provider).
 
@@ -65,4 +69,5 @@ Finally, run `opencode` in your project. Paddler will show up as a provider, wit
 <Figure 
     alt="OpenCode running with Paddler as the model provider"
     src="resources/media/opencode/opencode-paddler-provider.avif"
+    width="2264" height="956"
 />

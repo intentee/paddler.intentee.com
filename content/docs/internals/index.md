@@ -1,10 +1,10 @@
 +++
-description = "Understand how Paddler works internally."
+description = "Follow a request through the cluster."
 layout = "LayoutDocumentationPage"
 render = false
-title = "Internals"
+title = "How Paddler works"
 
 [[collection]]
-after = "docs/desktop-app/index"
+after = "docs/paddler-in-your-project/index"
 name = "documentation_pages"
 +++

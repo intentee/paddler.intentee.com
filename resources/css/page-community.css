@@ -1,0 +1,37 @@
+.community {
+  width: min(60rem, 100% - 2 * var(--gutter));
+  margin: 4.5rem auto;
+  font-size: 1.1rem;
+}
+.community header {
+  display: grid;
+  grid-template-columns: 1fr 30%;
+  gap: 7%;
+  align-items: center;
+  padding-bottom: 3.5rem;
+  border-bottom: 2px solid;
+  margin-bottom: 3rem;
+}
+.community h1 {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  letter-spacing: -0.05em;
+  font-weight: 720;
+  line-height: 1.05;
+  margin-bottom: 1.5rem;
+}
+.community .formatted-text {
+  max-width: 43rem;
+}
+@media (width < 700px) {
+  .community {
+    margin-block: 2.5rem;
+  }
+  .community header {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  .community header figure {
+    width: min(95%, 18rem);
+    margin: auto;
+  }
+}

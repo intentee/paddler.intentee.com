@@ -1,0 +1,100 @@
+@font-face {
+  font-family: Caveat;
+  src: url("@fontsource-variable/caveat/files/caveat-latin-wght-normal.woff2")
+    format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+.fosdem {
+  margin: 3.5rem auto;
+  max-width: 62rem;
+}
+.snapshots {
+  display: grid;
+  align-items: center;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.75rem, 3vw, 2rem);
+  margin: 0 0 2rem;
+}
+.snapshots a,
+.community header figure {
+  position: relative;
+  background: white;
+  padding: 0.6rem;
+  color: var(--ink);
+  text-align: center;
+  font:
+    600 clamp(1.05rem, 2vw, 1.55rem) / 1.4 Caveat,
+    sans-serif;
+  text-decoration: none;
+  border: 1px solid var(--ink);
+  box-shadow: 3px 4px var(--ink);
+  transform: rotate(-3deg);
+}
+.snapshots a:nth-child(2) {
+  transform: rotate(2deg) translateY(-0.75rem);
+}
+.snapshots a:nth-child(3) {
+  transform: rotate(-1deg);
+}
+.snapshots a:hover span,
+.snapshots a:focus-visible span {
+  text-decoration: underline;
+}
+.snapshots a::before,
+.community header figure::before {
+  content: "";
+  position: absolute;
+  top: -0.5rem;
+  left: 36%;
+  width: 28%;
+  height: 1.125rem;
+  background: var(--lilac);
+  opacity: 0.9;
+  transform: rotate(5deg);
+}
+.snapshots a:nth-child(2)::before {
+  background: var(--lemon);
+  transform: rotate(-8deg);
+}
+.snapshots a:nth-child(3)::before {
+  background: var(--apricot);
+}
+.snapshots a img:first-child,
+.community header figure img {
+  display: block;
+  width: 100%;
+  margin-bottom: 0.4rem;
+}
+.snapshots .snapshots__heart {
+  position: absolute;
+  width: 19%;
+  right: -3%;
+  bottom: -9%;
+  transform: rotate(13deg);
+  border-radius: 50%;
+}
+.fosdem__credit {
+  margin-inline: auto;
+  max-width: 46rem;
+  font:
+    0.8125rem/1.6 Inter,
+    sans-serif;
+  text-align: center;
+  color: var(--muted);
+}
+@media (width < 700px) {
+  .snapshots {
+    grid-template-columns: 1fr;
+    max-width: 18rem;
+    margin-inline: auto;
+    gap: 2rem;
+  }
+  .snapshots a,
+  .community header figure {
+    font-size: 1.4rem;
+  }
+  .snapshots a:nth-child(2) {
+    transform: rotate(2deg);
+  }
+}

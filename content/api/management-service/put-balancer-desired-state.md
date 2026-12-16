@@ -1,7 +1,7 @@
 +++
 description = "PUT /api/v1/balancer_desired_state - Apply the desired state you want the balancer to be in."
 layout = "LayoutDocumentationPage"
-title = "Put balancer desired state"
+title = "Update desired state"
 
 [[collection]]
 after = "api/management-service/get-model-metadata"
@@ -9,7 +9,7 @@ name = "api_pages"
 parent = "api/management-service/index"
 +++
 
-This endpoint allows you to apply the desired state of the balancer, including data such as inference parameters, selected model, or whether you want to override the chat template with your own.
+Replace the cluster configuration. Send the complete [desired state](api/management-service/get-balancer-desired-state) with `model`, `multimodal_projection`, `use_chat_template_override` and all [inference parameters](docs/starting-out/inference-parameters). Set `chat_template_override` to `null` when using the model's template.
 
 ## Endpoint
 
@@ -75,3 +75,5 @@ A `Url` model is downloaded over `http(s)` — a direct link to the `.gguf` file
 ## Response
 
 `204 No Content` means the balancer accepted the desired state. The agents may still be loading the model. [Check each agent](api/management-service/get-agents) for `state_application_status`, `model_path` and `issues` before sending requests.
+
+[Verify the model](docs/troubleshooting/readiness) before resuming application traffic.

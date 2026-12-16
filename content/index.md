@@ -1,5 +1,5 @@
 +++
-description = "Open-source LLMOps platform for hosting and scaling AI in your own infrastructure"
+description = "Run GGUF models on your own CPUs and GPUs with Paddler, an open-source LLM inference server and load balancer."
 layout = "PageHomepage"
-title = "Homepage"
+title = "Run and scale LLMs on your own hardware"
 +++

@@ -1,7 +1,7 @@
 +++
 description = "Install Paddler's desktop app by downloading the binary from GitHub releases or by building it from source."
 layout = "LayoutDocumentationPage"
-title = "Installation"
+title = "Install the desktop app"
 
 [[collection]]
 after = "docs/desktop-app/introduction"
@@ -9,7 +9,7 @@ name = "documentation_pages"
 parent = "docs/desktop-app/index"
 +++
 
-Paddler's desktop app can be installed by obtaining its binary and making it available in your system.
+Download the desktop app for your operating system or build it from source.
 
 ## Downloading from the release pages
 
@@ -32,6 +32,7 @@ This is expected. The first time you run it, you'll need to bypass that block.
 <Figure 
     alt="macOS Privacy & Security settings"
     src="resources/media/desktop-app/macos-security-settings.avif"
+    width="1670" height="2186"
 />
 
 

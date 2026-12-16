@@ -4,74 +4,84 @@ layout = "LayoutDocumentationPage"
 title = "Inference parameters"
 
 [[collection]]
-after = "docs/starting-out/generating-tokens-and-embeddings"
+after = "docs/reference/command-line"
 name = "documentation_pages"
-parent = "docs/starting-out/index"
+parent = "docs/reference/index"
 +++
 
-Paddler allows you to customize inference parameters that control how the model behaves during inference. You can adjust these parameters in the web admin panel or through the API.
+Start with the model author's recommended settings. Change one value at a time and compare replies to the same prompt.
 
 ## Available parameters
 
-### `context_size`
+The defaults below describe a fresh Paddler v4.1.0 cluster. When you [update the desired state](api/management-service/put-balancer-desired-state), include every field in `inference_parameters`. Keep the existing values for settings you want to preserve.
 
-Maximum tokens in the context window. Higher = longer chat history, lower = less memory usage. Increase for longer conversations, decrease if you're memory-constrained.
+### context_size
 
-### `embedding_batch_size`
+Unsigned integer, default `8192`. The context window in tokens. Longer conversations need more memory.
 
-The maximum number of documents Paddler sends to an agent in one embedding request when it distributes a batch across the agents. Higher = larger requests and more memory per request; lower = smaller requests and lower memory use. Only relevant when generating embeddings.
+### embedding_batch_size
 
-### `image_resize_to_fit`
+Positive integer, default `256`. Maximum documents per embedding chunk. Larger batches use more memory.
 
-Maximum image dimension in pixels for multimodal inference. Paddler scales down larger images internally before encoding them for the model, preserving the aspect ratio. Decrease to reduce memory usage and speed up processing. Only relevant when using vision-language models.
+### enable_embeddings
 
-### `k_cache_dtype`
+Boolean, default `false`. Set to `true` for [embeddings](docs/internals/how-to-enable-embeddings). This changes the whole cluster from chat to embeddings.
 
-Data type used to store the keys part of the KV cache. Lower precision (e.g. `Q4_0`) reduces memory usage, higher precision (e.g. `F16`) preserves accuracy. 
+### image_resize_to_fit
 
-### `min_p`
+Positive integer, default `1024`. Maximum image dimension in pixels. Smaller images take less time and memory to process.
 
-Minimum token probability to consider for selection. Increase if the model produces nonsensical tokens. Decrease if responses feel too constrained.
+### k_cache_dtype
 
-### `n_batch`
+String, default `Q8_0`. Precision of cached attention keys. Choose `F32`, `F16`, `BF16`, `Q8_0`, `Q4_0`, `Q4_1`, `IQ4_NL`, `Q5_0` or `Q5_1`. Lower precision saves memory and can affect quality. Check support on your backend.
 
-The number of tokens processed in parallel during prompt evaluation. Higher = more memory usage, lower = less inference speed. Adjust if you're running into memory limits or want to optimize throughput on capable hardware.
+### min_p
 
-### `n_gpu_layers`
+Number, default `0.05`. Minimum probability relative to the most likely token. Increase it to filter out less likely choices.
 
-Number of model layers to offload to the GPU. `0` means CPU-only. Set to a value at or above the model's layer count for full GPU offload.
+### n_batch
 
-### `penalty_frequency`
+Unsigned integer, default `2048`. How many prompt tokens to process together. Reduce this if prompt evaluation needs too much memory.
 
-Penalizes tokens proportionally to how often they appeared. Increase if the model repeats the same words too often.
+### n_gpu_layers
 
-### `penalty_last_n`
+Integer, default `0`. Use `0` for CPU inference. With a GPU build, increase this to offload layers. Use `-1` for all layers or set a value at least as large as the model's layer count.
 
-How many recent tokens to consider when applying repetition penalties. Use -1 for entire context, 0 to disable penalties entirely.
+### penalty_frequency
 
-### `penalty_presence`
+Number, default `0.0`. Increase to penalize tokens in proportion to how often they occurred.
 
-Penalizes tokens that appeared at all, regardless of frequency. Increase if you want the model to explore new topics instead of dwelling on what it already mentioned.
+### penalty_last_n
 
-### `penalty_repeat`
+Integer, default `-1`. Number of recent tokens to check for repetition. Use `-1` for the full context or `0` to disable the check.
 
-Penalizes repeated tokens. Increase if the model repeats itself. Set to 1 to disable.
+### penalty_presence
 
-### `temperature`
+Number, default `0.8`. Increase to discourage reusing tokens that already appeared, regardless of frequency.
 
-Controls output randomness. Decrease for more predictable, focused responses. Increase for more creative, varied output.
+### penalty_repeat
 
-### `top_k`
+Number, default `1.1`. Increase to discourage repetition. Use `1` to disable this penalty.
 
-Limits selection to the K most likely tokens. Decrease for more predictable output. Increase to give the model more token choices.
+### pooling_type
 
-### `top_p`
+String, default `Last`. Choose how to combine token representations for embeddings. Values are `Unspecified`, `None`, `Mean`, `Cls`, `Last` and `Rank`. Use the pooling method recommended for your model.
 
-Limits selection to tokens whose cumulative probability reaches this threshold. Decrease for more focused responses. Increase to give the model more token choices.
+### temperature
 
-### `v_cache_dtype`
+Number, default `0.8`. Lower values favor likely tokens. Use `0` for greedy selection.
 
-Data type used to store the values part of the KV cache. Same options and tradeoffs as `k_cache_dtype`.
+### top_k
+
+Integer, default `80`. Limit sampling to the most likely K tokens. Lower values narrow the choices.
+
+### top_p
+
+Number, default `0.8`. Keep the most likely tokens until their cumulative probability reaches this threshold. Lower values narrow the choices.
+
+### v_cache_dtype
+
+String, default `Q8_0`. Precision of cached attention values. Uses the same options as `k_cache_dtype`.
 
 ## Setting parameters in the web admin panel
 
@@ -81,9 +91,10 @@ Below the chat template settings, you will see each parameter's name and an edit
 <Figure 
     alt="Customizing inference parameters in Paddler"
     src="resources/media/how-to-control-response-quality/paddler-model-inference-parameters-customization.avif"
+    width="1250" height="1544"
 />
 
-## Setting parameters through API
+## Setting parameters through the API
 
 To set inference parameters through the API, adjust them in the [PUT request to change the balancer's desired state](api/management-service/put-balancer-desired-state). Here is an example payload:
 
@@ -130,4 +141,5 @@ Additionally, notice that the models' authors often provide the specific values.
 <Figure 
     alt="Model's parameter recommendations, source: unsloth/Qwen3.6-35B-A3B-GGUF page on Hugging Face"
     src="resources/media/how-to-control-response-quality/qwen-3_6-35b-parameters-recommendations.avif"
+    width="1662" height="1592"
 />

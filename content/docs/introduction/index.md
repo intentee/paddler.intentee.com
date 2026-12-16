@@ -1,8 +1,8 @@
 +++
-description = "Learn what Paddler is, what value self-hosted LLMs bring, and how to install Paddler."
+description = "Understand Paddler, install it and send your first prompt."
 layout = "LayoutDocumentationPage"
 render = false
-title = "Introduction"
+title = "Getting started"
 
 [[collection]]
 name = "documentation_pages"

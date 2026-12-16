@@ -9,12 +9,7 @@ name = "api_pages"
 parent = "api/inference-service/index"
 +++
 
-Generally, conversational applications require a lot of back-and-forth communication between the client and the server.
-WebSocket allows for a persistent connection, which reduces the overhead of establishing a new connection for each
-request.
-
-Paddler's inference endpoint multiplexes and demultiplexes multiple requests over a single connection, so you can
-reuse the same socket for multiple requests at the same time.
+Use a single WebSocket connection for several simultaneous chat or raw prompt requests. Match incoming messages to the request that sent them using `request_id`.
 
 ## Endpoint
 

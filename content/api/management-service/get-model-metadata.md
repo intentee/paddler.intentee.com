@@ -9,7 +9,7 @@ name = "api_pages"
 parent = "api/management-service/index"
 +++
 
-This endpoint gives you the metadata of the model currently used by the agent.
+Read metadata for the model loaded by an agent. Replace `{agent_id}` with its `id` from [Get agents](api/management-service/get-agents).
 
 ## Endpoint
 

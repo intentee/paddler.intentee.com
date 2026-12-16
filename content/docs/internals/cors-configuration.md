@@ -4,9 +4,9 @@ layout = "LayoutDocumentationPage"
 title = "CORS configuration"
 
 [[collection]]
-after = "docs/internals/how-to-enable-embeddings"
+after = "docs/starting-out/inference-parameters"
 name = "documentation_pages"
-parent = "docs/internals/index"
+parent = "docs/reference/index"
 +++
 
 Configure each service separately when you start the balancer. Use the browser application's origin, including the scheme and any non-default port. The two examples below are alternative balancer commands.

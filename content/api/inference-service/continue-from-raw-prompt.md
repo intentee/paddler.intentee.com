@@ -31,15 +31,15 @@ Path: /api/v1/continue_from_raw_prompt
 
 ### Parameters
 
-#### `grammar`
+#### grammar
 
-Optional grammar that constrains the response. Accepts a `gbnf` or `json_schema` constraint. See [Using grammars](docs/starting-out/using-grammars) for details on both formats and the error cases.
+Optional grammar that constrains the response. Accepts a `gbnf` or `json_schema` constraint. See [Constrain output with grammars](docs/starting-out/using-grammars) for details on both formats and the error cases.
 
-#### `max_tokens`
+#### max_tokens
 
 Maximum number of tokens to generate in the response. This is a hard limit; use it as a failsafe to prevent the model from generating too many tokens.
 
-#### `raw_prompt`
+#### raw_prompt
 
 String with the raw prompt to send to the LLM.
 
@@ -94,19 +94,21 @@ The stream ends with a single `Done` message that carries the token usage for th
 
 ### Error
 
-In case of an error, the response will be:
+Check the HTTP status before reading the stream. For example, a cluster configured for embeddings returns `501` for a chat request. Once the stream starts, check each line for `Error`. This example shows a request that waited too long for a free slot.
 
 ```JSON
 {
     "Error": {
         "request_id": "123456",
         "error": {
-            "code": 123,
-            "description": "Meaningful error message"
+            "code": 504,
+            "description": "Waiting for available slot timed out"
         }
     }
 }
 ```
+
+A reply that stops before `Done` is incomplete. See [failed requests and timeouts](docs/troubleshooting/requests).
 
 ## Sending requests with a grammar
 
@@ -124,4 +126,4 @@ To constrain the response, pass a grammar in the optional `grammar` parameter:
 }
 ```
 
-See [Using grammars](docs/starting-out/using-grammars) for both supported formats and the error cases.
+See [Constrain output with grammars](docs/starting-out/using-grammars) for both supported formats and the error cases.

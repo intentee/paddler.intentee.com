@@ -1,7 +1,7 @@
 +++
 description = "Send images alongside text to vision-language models. Configure multimodal projection files, learn about supported image formats, and image resizing."
 layout = "LayoutDocumentationPage"
-title = "Using multimodal models"
+title = "Send images"
 
 [[collection]]
 after = "docs/starting-out/using-grammars"
@@ -24,8 +24,9 @@ To use multimodal capabilities, you need a model that supports vision and its co
 In the "Model" section, you will see the "Multimodal Projection URI" field below the main (so-called "base") model URI field. Provide the projection file relevant to the base model in the same way as the base model: either as a link to Hugging Face or a local file path. 
 
 <Figure 
-    alt="Providing the Multimodal Projection URI in the Web Admin Panel"
+    alt="Providing the Multimodal Projection URI in the web admin panel"
     src="resources/media/using-multimodal-models/mmproj-input.avif"
+    width="2424" height="1464"
 />
 
 Model authors usually name the projection files similarly to "mmproj-*.gguf" and place them under the base model files.
@@ -86,16 +87,17 @@ To enable the multimodal functionality through the API, specify the desired mmpr
 
 Images must be sent as base64-encoded data URIs. Paddler does not support fetching remote URLs, so images must be embedded directly in the requests.
 
-### Using the web admin panel
+### Send an image from the panel
 
 In the "Prompt" section, you can upload images as attachments to the user prompts. Click the "image" icon in the message input to attach an image from your device. The image will be sent alongside your text message:
 
 <Figure 
-    alt="Adding images in the Prompt section of the Web Admin Panel"
+    alt="Adding images in the Prompt section of the web admin panel"
     src="resources/media/using-multimodal-models/prompt-input-image-upload.avif"
+    width="2186" height="524"
 />
 
-### Using the API
+### Send an image through the API
 
 To send an image through the [Continue from conversation history](api/inference-service/continue-from-conversation-history) endpoint, pass the message content as an array of text and image entries: 
 

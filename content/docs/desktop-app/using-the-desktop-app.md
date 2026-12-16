@@ -1,7 +1,7 @@
 +++
 description = "Start a cluster on your machine or join an existing one as an agent through Paddler's desktop app"
 layout = "LayoutDocumentationPage"
-title = "Using the desktop app"
+title = "Start or join a cluster"
 
 [[collection]]
 after = "docs/desktop-app/installation"
@@ -13,13 +13,12 @@ One person starts the cluster and chooses the model. Other people on the same ne
 
 ## Starting the desktop application
 
-Right after running the desktop application binary (see [desktop app installation guide](docs/desktop-app/installation) for more information on installing and running it depending on your operating system), you will see the home screen with two options:
-1. `Start a cluster` (for users who wish to be cluster managers and will make their machines available to run the cluster)
-2. `Join a cluster` (for users who wish to join the cluster with their computers as agents).
+[Install the desktop app](docs/desktop-app/installation) and open it. Choose **Start a cluster** to run the balancer or **Join a cluster** to run an agent.
 
 <Figure 
     alt="The home screen of Paddler's desktop application"
     src="resources/media/desktop-app/home-screen.avif"
+    width="1824" height="1368"
 />
 
 ## Running the cluster
@@ -29,6 +28,7 @@ To start the cluster on your machine, click the "Start a cluster" button on the 
 <Figure 
     alt="Form to set up and start the cluster"
     src="resources/media/desktop-app/start-a-cluster-view.avif"
+    width="1824" height="1826"
 />
 
 The app suggests your local network address and three different ports. Use the suggested ports if they're free.
@@ -48,13 +48,12 @@ After the initial configuration is submitted, you will be able to monitor your c
 <Figure 
     alt="View to manage and monitor the cluster"
     src="resources/media/desktop-app/your-cluster-view.avif"
+    width="1824" height="1826"
 />
 
-On this view, you can easily copy the cluster address (just click the "Copy address" button) and share it with your team members from your network whom you want to invite to the cluster as agents (for example, by sending the cluster IP address and port over Slack or other apps) - this is the only piece of information they need to join your cluster.
+Use **Copy address** to invite agents. Share the management address only with trusted participants. It also provides access to cluster settings. Keep the management service and web admin panel on a trusted network.
 
-Next, if you enabled the web admin panel, you will also see the button to easily open it in the web browser (so that you never need to memorize the IP address or ports).
-
-Finally, you can manage the cluster. You can stop it, and once other people join as agents, you will also see the list of the agents on this view.
+The cluster manager lists connected agents and lets you stop the cluster. If you enabled the panel, you can open it here.
 
 ## Joining as an agent
 
@@ -63,6 +62,7 @@ To join the cluster as an agent, click the "Join a cluster" button from the home
 <Figure 
     alt="Join a cluster as an agent"
     src="resources/media/desktop-app/join-a-cluster.avif"
+    width="1824" height="1530"
 />
 
 First, provide the IP address and port of the cluster you wish to join. You should receive it from the person in your network who is responsible for setting up the cluster.
@@ -78,6 +78,7 @@ Choose how many requests your computer can handle at once. Each slot handles one
 <Figure 
     alt="View to monitor your agent"
     src="resources/media/desktop-app/your-agent-view.avif"
+    width="1824" height="1264"
 />
 
 Once you start your agent, you will see a very simple view with the basic details:

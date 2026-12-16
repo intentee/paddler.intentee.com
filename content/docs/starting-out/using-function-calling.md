@@ -1,23 +1,17 @@
 +++
-description = "Include functions in the optional tools parameter in your API requests to the Continue from conversation history endpoint and use function calling in your applications."
+description = "Define tools, read parsed function calls and send the result back to a model."
 layout = "LayoutDocumentationPage"
-title = "Using function calling"
+title = "Call a function"
 
 [[collection]]
-after = "docs/starting-out/inference-parameters"
+after = "docs/internals/how-to-enable-embeddings"
 name = "documentation_pages"
 parent = "docs/starting-out/index"
 +++
 
-The [Continue from conversation history](api/inference-service/continue-from-conversation-history) endpoint allows you to use function calling in your applications.
+Your application supplies functions in the `tools` field of a [conversation request](api/inference-service/continue-from-conversation-history). The model proposes a call. Your application decides whether to run it and returns the result to the conversation.
 
-To use function calling, add your functions in the optional `tools` parameter in your request. They are added to the prompt according to the model's chat template (usually to the system prompt) and processed by the model.
-
-When the model makes a tool call, by default it is streamed back as raw text, and **the exact format depends on the model**: different models emit different shapes (for example, a `&lt;tool_call&gt;{...}&lt;/tool_call&gt;` block, or a `&lt;function=...&gt;` style). The format is decided by the model you load. For a single, consistent parsed result regardless of the model, set `parse_tool_calls` to `true` (see "Structured tool calls" below).
-
-Paddler validates each parsed tool call's arguments against the JSON Schema you provide in the function's `parameters`.
-
-Let's take a look at a few examples of using function calling.
+Choose a model and chat template that support tools. By default, Paddler streams the call as text in the model's own format. Use `parse_tool_calls: true` for structured arguments and validation against your function's JSON Schema.
 
 ## Get weather example
 
@@ -59,7 +53,7 @@ Let's take a look at a few examples of using function calling.
         },
         {
             "role": "user",
-            "content": "What's the weather like in New York City?"
+            "content": "What is the weather like in New York City?"
         }
     ]
 }
@@ -81,7 +75,7 @@ Let's take a look at a few examples of using function calling.
 
 ## Manage zoo animals example
 
-### Payload
+### Zoo request
 
 ```json
 {
@@ -141,7 +135,7 @@ Let's take a look at a few examples of using function calling.
 }
 ```
 
-### Response
+### Zoo tool call
 
 ```txt
 <tool_call> 
@@ -200,3 +194,27 @@ If parsing or validation does not succeed, you get one of these instead of `Tool
 - `ToolCallValidationFailed`: it parsed, but did not match the tool's parameter schema.
 - `UnrecognizedToolCallFormat`: the output did not match a recognized tool-call format (includes the raw text).
 - `ToolSchemaInvalid`: the `parameters` schema you supplied in `tools` is not a valid JSON Schema.
+
+## Return the weather result
+
+For the example above, wait for the full call and `Done`. Check the function name and arguments against the operations your application allows. Reject invalid arguments. In this example, a mock `get_weather` returns `72°F and sunny` for New York City.
+
+For a model using the [Qwen3 chat template](https://huggingface.co/Qwen/Qwen3-0.6B/blob/main/tokenizer_config.json), keep the original messages, append the assistant's tool call and follow it with a `tool` message containing the result. Here we have one call, so the result immediately follows its request. Use the actual arguments your model returned. Other templates may use a different format.
+
+```bash
+curl -N http://127.0.0.1:8061/api/v1/continue_from_conversation_history \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "add_generation_prompt": true,
+    "enable_thinking": false,
+    "max_tokens": 100,
+    "conversation_history": [
+      {"role": "system", "content": "You are a helpful assistant that provides weather information"},
+      {"role": "user", "content": "What is the weather like in New York City?"},
+      {"role": "assistant", "content": "<tool_call>\n{\"name\":\"get_weather\",\"arguments\":{\"location\":\"New York City, NY\",\"unit\":\"fahrenheit\"}}\n</tool_call>"},
+      {"role": "tool", "content": "72°F and sunny"}
+    ]
+  }'
+```
+
+Read the [content tokens](api/introduction/streaming-tokens) for the final answer and check for `Done`.

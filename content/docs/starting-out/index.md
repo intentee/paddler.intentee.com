@@ -1,8 +1,8 @@
 +++
-description = "Start using Paddler from the simplest setup to creating a multi-agent fleet and learn about Paddler's core concepts."
+description = "Send requests, use tools and connect existing clients."
 layout = "LayoutDocumentationPage"
 render = false
-title = "Starting out"
+title = "Connect your application"
 
 [[collection]]
 after = "docs/introduction/index"

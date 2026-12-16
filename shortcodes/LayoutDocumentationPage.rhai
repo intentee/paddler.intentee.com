@@ -59,7 +59,7 @@ fn template(context, props, content) {
                 let rendered = [];
 
                 for heading in context.table_of_contents.headings {
-                  if heading.depth == 2 {
+                  if heading.depth == 2 || (heading.depth == 3 && context.reference.basename == "docs/starting-out/inference-parameters") {
                     rendered.push(component {
                       <a
                         class="documentation-page__toc__link-list__link"
@@ -83,6 +83,7 @@ fn template(context, props, content) {
             </h1>
             {content}
           </div>
+          <p class="article-feedback">Have a question? <a href="https://discord.gg/92x3Z8a4gj">Ask us on Discord</a> or <a href={`https://github.com/intentee/paddler.intentee.com/edit/master/content/${context.reference.basename}.md`}>suggest an edit on GitHub</a>.</p>
           <div class="documentation-page__related-pages">
             {
               let prev = menu_hierarchy.before(context.reference.basename);

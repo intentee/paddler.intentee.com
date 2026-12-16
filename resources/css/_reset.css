@@ -20,7 +20,7 @@ figure {
   margin: 0;
 }
 a {
-  color: var(--green);
+  color: var(--accent);
   text-decoration-thickness: 1px;
   text-underline-offset: 0.21em;
 }
@@ -29,12 +29,12 @@ a:hover {
   text-decoration-thickness: 2px;
 }
 :focus-visible {
-  outline: 3px solid var(--green);
+  outline: 3px solid var(--accent);
   outline-offset: 3px;
 }
 ::selection {
   color: var(--ink);
-  background: #c6e2ca;
+  background: #f3c7d2;
 }
 code,
 pre {

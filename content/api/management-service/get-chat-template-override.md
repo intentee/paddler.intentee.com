@@ -9,7 +9,7 @@ name = "api_pages"
 parent = "api/management-service/index"
 +++
 
-If you provided your own chat template, you can use this endpoint to retrieve your chat template content.
+Read the custom chat template for an agent. Replace `{agent_id}` with its `id` from [Get agents](api/management-service/get-agents).
 
 ## Endpoint
 

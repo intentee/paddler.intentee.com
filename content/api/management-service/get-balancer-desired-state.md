@@ -9,9 +9,7 @@ name = "api_pages"
 parent = "api/management-service/index"
 +++
 
-This endpoint gives you the desired state you want the balancer to be in. It includes data such as inference parameters, selected model, or whether you want to override the chat template with your own.
-
-The desired state is not necessarily the state applied to the balancer and agents. You can use the [get agents](api/management-service/get-agents) endpoint to monitor the model currently used by the agents.
+Read the settings requested for the cluster. Save this response before changing models. You can [send it back](api/management-service/put-balancer-desired-state) to restore those settings. To see which model each agent has loaded, [list the agents](api/management-service/get-agents).
 
 ## Endpoint
 

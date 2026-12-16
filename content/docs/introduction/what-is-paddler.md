@@ -9,14 +9,16 @@ name = "documentation_pages"
 parent = "docs/introduction/index"
 +++
 
-Paddler lets you run large language models (LLMs) on your own hardware. Your application sends requests to one API, whether you have a single computer or a whole fleet.
+Paddler is an open-source LLM inference server and load balancer. Run GGUF models on your own CPUs or GPUs and send requests to one inference API.
 
-Paddler comes as one binary with two roles:
+Paddler comes as one binary with two roles.
 
-- The **balancer** receives requests from your application. It routes them to available agents and can queue requests when all agents are busy.
-- An **agent** loads your model and runs inference using the built-in llama.cpp library. You don't need to install a separate inference server.
+- The **balancer** receives requests from your application. It routes them to available agents and can queue requests when all slots are busy.
+- An **agent** loads a copy of the model and runs it with the built-in llama.cpp library. Each **slot** lets the agent handle one request at a time.
 
-A balancer and one or more agents form a **cluster**. You can run both roles on the same computer to try Paddler, then add agents on other machines as you need them.
+A balancer and its agents form a **cluster**. Start both roles on your computer. When you need to serve more requests at once, add agents on other machines. Each machine needs enough memory for its own copy of the model.
+
+<ClusterDemo />
 
 ## Where do I start?
 

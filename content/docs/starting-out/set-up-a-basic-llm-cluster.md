@@ -1,11 +1,12 @@
 +++
 description = "Start Paddler's balancer and a single agent to create a basic LLM cluster on a local machine."
 layout = "LayoutDocumentationPage"
-title = "Set up a basic LLM cluster"
+title = "Run your first model"
 
 [[collection]]
+after = "docs/introduction/installation"
 name = "documentation_pages"
-parent = "docs/starting-out/index"
+parent = "docs/introduction/index"
 +++
 
 Let's run a balancer and one agent on your computer, load a small model and ask it a question.
@@ -46,6 +47,8 @@ Open the [web admin panel](http://127.0.0.1:8062) and look for `my-agent` on the
 
 ## Loading a model
 
+The default settings use the CPU. If you installed a GPU build, set [`n_gpu_layers`](docs/starting-out/inference-parameters) in **Model** before applying your changes. Start with a few layers and check memory use.
+
 1. Open **Model** and paste this Hugging Face file URL into the model field:
    `https://huggingface.co/Qwen/Qwen3-0.6B-GGUF/blob/main/Qwen3-0.6B-Q8_0.gguf`
 2. Select **Use the chat template provided by the model** and apply your changes.
@@ -57,4 +60,6 @@ Open **Prompt**, type “What is the capital of Poland?” and send it. You shou
 
 You can also try the same request from a third terminal using [the inference API](docs/starting-out/generating-tokens-and-embeddings).
 
-Leave the processes running to [explore the web admin panel](docs/starting-out/using-web-admin-panel). To stop them, press `Ctrl+C` in each terminal. By default, the balancer forgets its configuration when it stops. To keep it across restarts, [use a state database](docs/starting-out/running-the-balancer-with-state-database).
+Leave the processes running to [explore the web admin panel](docs/starting-out/using-web-admin-panel). To [add an agent](docs/starting-out/multi-agent-fleet) or [connect an OpenAI client](docs/migrating-to-paddler/openai-compatibility), follow the restart instructions in those guides.
+
+To stop the processes, press `Ctrl+C` in each terminal. By default, the balancer forgets its configuration when it stops. To keep it across restarts, [use a state database](docs/starting-out/running-the-balancer-with-state-database).

@@ -1,7 +1,7 @@
 +++
 description = "Constrain model output with GBNF grammars or JSON Schema. Force the model to produce valid JSON and other structured formats you can describe."
 layout = "LayoutDocumentationPage"
-title = "Using grammars"
+title = "Constrain output with grammars"
 
 [[collection]]
 after = "docs/starting-out/using-function-calling"
@@ -15,7 +15,7 @@ Two grammar formats are supported: **GBNF** and **JSON Schema** (which Paddler c
 
 You can attach a grammar to requests sent to the [Continue from conversation history](api/inference-service/continue-from-conversation-history) and [Continue from raw prompt](api/inference-service/continue-from-raw-prompt) endpoints. The OpenAI compatibility endpoint does not currently support grammars.
 
-<Note>
+<Note type="important">
     Grammars are incompatible with the thinking mode. If you send a request with both `enable_thinking: true` and a grammar, it will fail with a `GrammarIncompatibleWithThinking` error. 
     
     Set `enable_thinking` to `false` when using grammars.
@@ -52,13 +52,13 @@ Use `gbnf` when you want full control over the output format. Provide the gramma
 1969-07-20
 ```
 
-The model is forced to produce a `YYYY-MM-DD` string, with no other additions.
+The grammar constrains the format to `YYYY-MM-DD`. Check the date itself in your application.
 
 ## Forcing structured JSON output (JSON Schema)
 
 Use `json_schema` when you want the model to produce JSON that matches a specific shape. Pass the schema as a string in the `schema` field. Paddler converts it to a GBNF grammar internally.
 
-### Payload
+### JSON Schema request
 
 ```json
 {
@@ -78,7 +78,7 @@ Use `json_schema` when you want the model to produce JSON that matches a specifi
 }
 ```
 
-### Response
+### Assembled JSON response
 
 ```json
 {
@@ -90,7 +90,7 @@ Use `json_schema` when you want the model to produce JSON that matches a specifi
 }
 ```
 
-The output is guaranteed to match the schema — the right fields are present, the types line up, and the enum value is one of the allowed options.
+Join the `ContentToken` fragments in order. Wait for `Done`, then parse the text and validate it against the schema. If generation reaches `max_tokens` before the JSON is complete, increase the limit and retry.
 
 ## Troubleshooting
 

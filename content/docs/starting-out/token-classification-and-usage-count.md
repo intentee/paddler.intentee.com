@@ -1,15 +1,15 @@
 +++
 description = "Learn how Paddler classifies the tokens it generates by kind and counts them, then reports this per-kind token usage in its API responses."
 layout = "LayoutDocumentationPage"
-title = "Token classification and usage count"
+title = "Read a token stream"
 
 [[collection]]
-after = "docs/starting-out/model-swapping"
+after = "docs/starting-out/generating-tokens-and-embeddings"
 name = "documentation_pages"
 parent = "docs/starting-out/index"
 +++
 
-As Paddler generates a response, it classifies every token it produces by kind and counts how many of each kind it processed, along with the size of the prompt. This per-kind token usage is reported back to you in the API responses, so you can see exactly how many tokens a request consumed and what they were spent on.
+[Read the native token stream](api/introduction/streaming-tokens) one line at a time. Show `ContentToken` values in your chat interface. When you receive `Done`, use its `usage` field to see how many tokens went into the prompt and each part of the reply.
 
 ## Token kinds
 

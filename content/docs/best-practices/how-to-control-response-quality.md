@@ -1,22 +1,15 @@
 +++
 description = "Achieve the best response quality from your models by using Paddler to set the right chat template, system prompts, and adjust inference parameters."
 layout = "LayoutDocumentationPage"
-title = "How to control response quality"
+title = "Improve response quality"
 
 [[collection]]
+after = "docs/starting-out/using-multimodal-models"
 name = "documentation_pages"
-parent = "docs/best-practices/index"
+parent = "docs/starting-out/index"
 +++
 
-## Why LLM response quality varies (and how to control it)
-
-<Note>
-    The quality of LLM responses directly impacts your product's user experience.
-</Note>
-
-The same model can give you dramatically different response quality depending on how you use it. You can control this quality through Paddler by: using the right chat template, setting the right system prompt, and adjusting inference parameters. 
-
-Many models work best with specific parameters or their own chat templates to get optimal results. In this section, we'll dive into the details - see the difference these factors make on response quality and learn how to control them in Paddler.
+If a model gives unexpected replies, start with the chat template, then check your system prompt and inference parameters. Use the same questions each time so you can see which change helped.
 
 ## Chat templates
 
@@ -31,6 +24,7 @@ First, we'll navigate to the [model file's page on Hugging Face](https://hugging
 <Figure 
     alt="Model's chat template on Hugging Face"
     src="resources/media/how-to-control-response-quality/qwen-3_6-35b-chat-template-hugging-face.avif"
+    width="3442" height="1980"
 />
 
 Next, we'll load this model in Paddler's web admin panel (in the "Model" section) using the default `Use the chat template provided by the model` option:
@@ -38,6 +32,7 @@ Next, we'll load this model in Paddler's web admin panel (in the "Model" section
 <Figure 
     alt="Using model's built-in chat template in Paddler"
     src="resources/media/how-to-control-response-quality/qwen-3_6-35b-default-chat-template.avif"
+    width="2034" height="1794"
 />
 
 Applying the model will redirect you to the panel's dashboard section. Once the model is loaded, you will see its name and the "Metadata" button. Click this button, then click "Chat template" - you'll see the chat template corresponding to the one we just previewed on the model's page on Hugging Face:
@@ -45,6 +40,7 @@ Applying the model will redirect you to the panel's dashboard section. Once the 
 <Figure 
     alt="Model's built-in chat template preview in Paddler"
     src="resources/media/how-to-control-response-quality/qwen-3_6-35b-chat-template-paddler.avif"
+    width="2118" height="1974"
 />
 
 Finally, we can navigate to the "Prompt" section and use Paddler's chat GUI to test the model with its built-in chat template (in the example below, we're also using our own system prompt. We'll talk about system prompts in the next paragraph).
@@ -54,13 +50,14 @@ Let's ask the model some important questions it can ponder about a bit and see w
 <Figure 
     alt="Response with model's built-in chat template"
     src="resources/media/how-to-control-response-quality/model-default-template-prompt.avif"
+    width="2116" height="1834"
 />
 
 Perfect! We got a response relevant to the question we asked. 
 
 ### Using incorrect chat templates
 
-Let's see what happens if we break things and apply a chat template that is straight wrong. Paddler uses Jinja2 format for chat templates, so let's try using an incorrect Jinja2 template. We'll go back to the "Model" section, and this time use the "Use my chat template" option:
+Try this exercise on a test cluster. We’re going to give the model a broken Jinja2 template. In **Model**, select **Use my chat template**.
 
 Then click "Edit chat template" and put an incorrect Jinja2 format (for example, by putting unclosed curly brackets):
 
@@ -79,6 +76,7 @@ The issue is also noticeable on the dashboard:
 <Figure 
     alt="Paddler's dashboard notifying about the issue"
     src="resources/media/how-to-control-response-quality/incorrect-template-issue-dashboard.avif"
+    width="703" height="306"
 />
 
 When you click the "Issues" button, you'll see more details about what went wrong and how to fix it. In this case, you'll notice that the incorrect chat template didn't compile:
@@ -86,6 +84,7 @@ When you click the "Issues" button, you'll see more details about what went wron
 <Figure 
     alt="Issue details"
     src="resources/media/how-to-control-response-quality/incorrect-template-issue-details.avif"
+    width="1017" height="403"
 />
 
 Finally, let's try a template that is technically correct but of poor quality (missing role identification, model's specific tokens, etc.):
@@ -104,7 +103,10 @@ and use the same question again. This time, the model will respond, but the resp
 <Figure 
     alt="Response with a poor quality chat template"
     src="resources/media/how-to-control-response-quality/model-poor-quality-template-prompt.avif"
+    width="680" height="846"
 />
+
+Before continuing, select **Use the chat template provided by the model**, apply the changes and retry your original question.
 
 ## System prompts
 
@@ -123,6 +125,7 @@ Continuing our unsloth/Qwen3.6-35B-A3B-GGUF example, we can see on the model's p
 <Figure 
     alt="Model's parameter recommendations, source: unsloth/Qwen3.6-35B-A3B-GGUF page on Hugging Face"
     src="resources/media/how-to-control-response-quality/qwen-3_6-35b-parameters-recommendations.avif"
+    width="1662" height="1592"
 />
 
 You can customize the inference parameters in Paddler, when applying the model:
@@ -130,10 +133,11 @@ You can customize the inference parameters in Paddler, when applying the model:
 <Figure 
     alt="Customizing inference parameters in Paddler"
     src="resources/media/how-to-control-response-quality/paddler-model-inference-parameters-customization.avif"
+    width="1250" height="1544"
 />
 
 Experimenting with these parameters is worth exploring to optimize performance for your specific needs. You can find more information about each parameter and how to adjust them in the [Inference parameters](docs/starting-out/inference-parameters) article.
 
 ## Grammars
 
-When your application needs the response in a strict format, like a JSON, an enum value, or a custom format, you can attach a grammar to the request. See [Using grammars](docs/starting-out/using-grammars) for more details.
+When your application needs the response in a strict format, like a JSON, an enum value, or a custom format, you can attach a grammar to the request. See [Constrain output with grammars](docs/starting-out/using-grammars) for more details.

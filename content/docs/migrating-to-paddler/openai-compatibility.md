@@ -1,14 +1,15 @@
 +++
 description = "Run Paddler with OpenAI-style API compatibility service for an easier migration from OpenAI to self-hosted models."
 layout = "LayoutDocumentationPage"
-title = "OpenAI compatibility"
+title = "Connect an OpenAI client"
 
 [[collection]]
+after = "docs/best-practices/how-to-control-response-quality"
 name = "documentation_pages"
-parent = "docs/migrating-to-paddler/index"
+parent = "docs/starting-out/index"
 +++
 
-## How to use OpenAI-style API?
+## Enable the compatibility service
 
 When following the [basic cluster guide](docs/starting-out/set-up-a-basic-llm-cluster), use this command in terminal 1 to enable the OpenAI-compatible service from the start:
 
@@ -23,87 +24,34 @@ If you already started the example cluster, stop the agent and balancer first. R
 
 The compatibility service has its own address to avoid conflicts with the native API. Both services use the same [request buffer](docs/internals/buffered-requests), [chat templates](docs/internals/chat-templates) and agents.
 
-## How does it work?
+## Connect the client
 
-Internally, all those compatibility endpoints do is map the request parameters and responses back and 
-forth between the OpenAI-style API and Paddler's internal API, so you do not need any additional configuration in your
-setup.
+Set your client's base URL to `http://127.0.0.1:8070/v1` for this example. The cluster determines which model handles requests. The `model` value in a chat request is a label. To serve a different model, [change the cluster configuration](docs/starting-out/model-swapping).
 
-For example, if you used `--compat-openai-addr 127.0.0.1:8070`, you can find their completions endpoint at:
-`http://127.0.0.1:8070/v1/chat/completions` and the responses endpoint at `http://127.0.0.1:8070/v1/responses`.
+With the [OpenAI Python SDK](https://github.com/openai/openai-python) installed, try the same question you asked in the web admin panel. The SDK expects an API key. Use a placeholder for this local listener.
+
+```python
+from openai import OpenAI
+
+client = OpenAI(base_url="http://127.0.0.1:8070/v1", api_key="local")
+reply = client.chat.completions.create(
+    model="local",
+    messages=[{"role": "user", "content": "What is the capital of Poland?"}],
+)
+print(reply.choices[0].message.content)
+```
+
+You should see a reply mentioning Warsaw. To check the service without the SDK, try the [curl example](api/compatibility-services/openai).
 
 ## Current status
 
-Maintaining compatibility with OpenAI's API is a perpetually ongoing task because we need to keep up with 
-their updates and changes. 
-
-Luckily, they do not update their API very often, but still, this is something to keep in mind.
-
-<table>
-    <thead>
-        <tr>
-            <th>Endpoint</th>
-            <th>Supported parameters</th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr>
-            <td>
-                <a 
-                    href="https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create"
-                    target="_blank"
-                ><code>/v1/chat/completions</code></a>
-            </td>
-            <td>
-                <ul>
-                    <li><code>max_completion_tokens</code></li>
-                    <li><code>messages</code></li>
-                    <li><code>stream</code></li>
-                    <li><code>stream_options</code></li>
-                    <li><code>tools</code></li>
-                </ul>
-            </td>
-        </tr>
-        <tr>
-            <td>
-                <a 
-                    href="https://developers.openai.com/api/reference/resources/responses/methods/create"
-                    target="_blank"
-                ><code>/v1/responses</code></a>
-            </td>
-            <td>
-                <ul>
-                    <li><code>input</code></li>
-                    <li><code>instructions</code></li>
-                    <li><code>max_output_tokens</code></li>
-                    <li><code>reasoning</code></li>
-                    <li><code>stream</code></li>
-                    <li><code>text</code></li>
-                    <li><code>tools</code></li>
-                </ul>
-            </td>
-        </tr>        
-        <tr>
-            <td colspan="2">
-                <p>
-                    🫵💪❤️ You can help us improve the compatibility! 😊
-                </p>
-                <p>
-                    Check out the
-                    <a 
-                        href="https://github.com/intentee/paddler/issues?q=is%3Aissue%20state%3Aopen%20label%3Acompatibility%20label%3Aopenai"
-                    >GitHub issues</a>, or add your own.
-                </p>
-            </td>
-        </tr>
-    </tbody>
-</table>
+Paddler implements a subset of the OpenAI API. Check the [endpoint reference](api/compatibility-services/openai) before migrating a client that depends on a particular field.
 
 ## Token usage
 
 The examples below show only the relevant fields from the requests and responses.
 
-Both compatibility endpoints report token usage in OpenAI's own format. The numbers come from Paddler's per-kind token counting (see [Token classification and usage count](docs/starting-out/token-classification-and-usage-count)); the compatibility service simply renames the fields to match OpenAI.
+Both compatibility endpoints report token usage in OpenAI's own format. The numbers come from Paddler's per-kind token counting (see [Read a token stream](docs/starting-out/token-classification-and-usage-count)); the compatibility service simply renames the fields to match OpenAI.
 
 For `/v1/chat/completions`, the response carries a `usage` object:
 
@@ -144,6 +92,4 @@ In both shapes, `completion_tokens` / `output_tokens` count every kind of genera
 
 ## Contributing
 
-In Paddler 2.1, we provided some libraries and tools in the code to make it easier to contribute to the compatibility
-efforts. If you want to start helping us, you can check out the
-[GitHub issues tagged with the "compatibility" label](https://github.com/intentee/paddler/issues?q=is%3Aissue%20state%3Aopen%20label%3Acompatibility%20label%3Aopenai).
+Missing a feature? Check the [open compatibility issues](https://github.com/intentee/paddler/issues?q=is%3Aissue%20state%3Aopen%20label%3Acompatibility%20label%3Aopenai) or tell us what your client needs.

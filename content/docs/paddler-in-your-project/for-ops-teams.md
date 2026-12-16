@@ -1,49 +1,39 @@
 +++
-description = "As a DevOps/LLMOps engineer, understand Paddler's deployment architecture: balancer services (inference, management, web admin panel) and the agents, and how to deploy them together."
+description = "Plan access to the inference service, management service, web admin panel and agents."
 layout = "LayoutDocumentationPage"
-title = "For ops teams"
+title = "Plan your deployment"
 
 [[collection]]
 name = "documentation_pages"
 parent = "docs/paddler-in-your-project/index"
 +++
 
-Paddler is self-contained in a single binary, which contains both `balancer` and `agent` functionalities.
-
-**TL;DR** As an overview:
-
-- The balancer exposes:
-    - Inference service (by default on port `8061`) - generates tokens, embeddings, and other inference-related tasks (to be used by the product teams)
-    - Management service (by default on port `8060`) - needs to be protected and accessed only internally; allows to swap models, manage agents, etc
-    - Optional web admin panel (we use port `8062` in the examples)
-- The agents expose no APIs, connect to the management service and need access to their model files
-
-Let's go through each of them.
+Run the balancer where both your application and your agents can reach it. Run an agent on each machine that will serve the model. Both roles use the same Paddler binary.
 
 ## Balancer
 
-### Inference Service
+### Inference service
 
-External applications use the Inference service to obtain tokens or embeddings. Expose this service to your product team so that they can use Paddler for inference in their AI-based features.
+Applications send prompts or embedding batches to port `8061` by default. Give clients this address. For an OpenAI-compatible client, [enable a separate listener](docs/migrating-to-paddler/openai-compatibility).
 
-### Management Service
+### Management service
 
-Management service is what controls the whole Paddler setup. Agents establish a connection with it to receive commands, and it also manages other aspects of Paddler, like load balancing or buffering requests through its internal API.
+Agents connect to port `8060` by default. The same service lets administrators change the model and inspect the cluster. Keep it on a trusted network and restrict access to agents, administrators and monitoring tools. These examples use plain HTTP and WebSocket. Provide access controls and encrypted transport when traffic crosses an untrusted network.
 
 ### Web admin panel
 
-Running the web admin panel is optional, but it gives a convenient way to view and test your Paddler setup, manage the models, and observe any potential issues.
-
-The browser running the panel needs access to the management service for cluster status and configuration, and to the inference service for test prompts. Agent status comes through the balancer. The browser doesn't connect directly to each agent.
+The optional panel uses port `8062` in our examples. The browser needs access to management for configuration and to inference for test prompts. It gets agent status from the balancer.
 
 ## Agents
 
-Agents need to be able to reach the Management service to be able to establish a WebSocket connection with it. This is why you deploy them by providing the Management service address and port. 
+Each agent opens an outbound WebSocket connection to the management service. It needs access to its [model files](docs/starting-out/loading-models-and-models-cache). Applications never need to contact an agent directly.
 
-Ideally, you deploy each agent on its own separate server and give each agent a certain number of slots it can work with. The number of slots is the number of concurrent requests that the agent can handle, all served from one shared model context via continuous batching. You can do some benchmarking to determine how many you need. Start with a small number, like 4 or 8.
+Start with one agent per machine and [test four slots](docs/best-practices/how-to-handle-the-load). The slots share a model and its context. Two agents on one machine each load their own copy and may compete for memory or the same download lock.
 
-<Note>
-    If there is more than one agent deployed on the same server, they can run into some issues, like not being able to acquire a download lock for a model (since all the agents will try to download a model into the same cache), etc.
+Try [two agents locally](docs/starting-out/multi-agent-fleet) or [deploy them on separate machines](docs/starting-out/going-beyond-a-single-device).
 
-    Generally, Paddler can recover from such issues, but it's still better to avoid them.
-</Note>
+## CPU and GPU agents
+
+The default `n_gpu_layers` value is `0`, so even a GPU build starts with CPU inference. To offload work, [build for the GPU](docs/introduction/installation) and increase [`n_gpu_layers`](docs/starting-out/inference-parameters) in the model settings.
+
+The balancer sends the same requested settings to every agent. Actual offload depends on each machine's build, hardware and available memory. Check model loading and performance on each machine. If two groups need different settings, use separate clusters.

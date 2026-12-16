@@ -1,12 +1,12 @@
 +++
 description = "Access Paddler's API documentation to manage Paddler and generate tokens and embeddings via API."
 layout = "LayoutDocumentationPage"
-title = "Managing Paddler through API"
+title = "Manage the cluster by API"
 
 [[collection]]
-after = "docs/starting-out/running-the-balancer-with-state-database"
+after = "docs/starting-out/loading-models-and-models-cache"
 name = "documentation_pages"
-parent = "docs/starting-out/index"
+parent = "docs/paddler-in-your-project/index"
 +++
 
 Use the [management API](api/introduction/using-paddler-api) on port `8060` to [select a model](api/management-service/put-balancer-desired-state) and [check the agents](api/management-service/get-agents). Agents use a separate WebSocket connection to the same service.

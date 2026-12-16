@@ -1,7 +1,7 @@
 +++
 description = "Install Paddler by obtaining its binary from GitHub releases or by building it from source, including hardware acceleration support for CUDA, Metal, and Vulkan."
 layout = "LayoutDocumentationPage"
-title = "Installation"
+title = "Install Paddler"
 
 [[collection]]
 after = "docs/introduction/before-you-begin"
@@ -13,9 +13,9 @@ The same `paddler` command runs the balancer and the agents. Follow this guide f
 
 ## Obtaining the Paddler binary
 
-### Option 1: Download the latest release
+### Download a release
 
-In [GitHub releases](https://github.com/intentee/paddler/releases), choose the `paddler-bin-` file for your operating system and processor. Files starting with `paddler-gui-bin-` are for the desktop app.
+These examples target [Paddler v4.1.0](https://github.com/intentee/paddler/releases/tag/v4.1.0). In [GitHub releases](https://github.com/intentee/paddler/releases), choose the `paddler-bin-` file for your operating system and processor. Files starting with `paddler-gui-bin-` are for the desktop app.
 
 For example, on Linux x86-64 with glibc 2.35 or later, download `paddler-bin-linux-libc2.35-amd64`. From the directory where you saved it, run:
 
@@ -27,9 +27,9 @@ export PATH="$HOME/.local/bin:$PATH"
 
 The last command updates `PATH` for this terminal. If your shell doesn't already include that directory, add the same line to your shell's startup file so new terminals can find Paddler too.
 
-### Option 2: Build from source
+### Build from source
 
-To build for your hardware, install [Rust](https://www.rust-lang.org/) (minimum version 1.95.0) and [Node.js](https://nodejs.org/en), then clone the [repository](https://github.com/intentee/paddler). Run the command for your hardware from the root of the repository.
+To build for your hardware, install [Rust](https://www.rust-lang.org/) (minimum version 1.95.0) and [Node.js](https://nodejs.org/en), then clone the [repository](https://github.com/intentee/paddler) and check out the `v4.1.0` tag. Run the command for your hardware from the root of the repository.
 
 <table>
     <thead>
@@ -63,7 +63,7 @@ To build for your hardware, install [Rust](https://www.rust-lang.org/) (minimum 
     </tbody>
 </table>
 
-<Note>
+<Note type="important">
     To build with CUDA, you also need to have the CUDA toolkit installed on your system, and the `nvcc` compiler must be in your `PATH`.
 </Note>
 

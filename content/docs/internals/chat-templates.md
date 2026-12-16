@@ -4,16 +4,14 @@ layout = "LayoutDocumentationPage"
 title = "Chat templates"
 
 [[collection]]
-after = "docs/internals/cors-configuration"
+after = "docs/internals/buffered-requests"
 name = "documentation_pages"
 parent = "docs/internals/index"
 +++
 
-A chat template is the specific way a model expects to receive conversations. Using the correct chat templates is one of the most important things you can do to ensure proper response quality from the model - we discuss this topic in the [How to control response quality](docs/best-practices/how-to-control-response-quality) section.
+A chat template turns a list of messages into the text a model expects. It tells the model where the system instructions, user messages and assistant replies begin and end.
 
-Many models have their chat templates built in, and Paddler uses these templates by default.
-
-If you want to use your own chat template, you can set it up in the web admin panel or through API.
+Use the template packaged with the model when available. If you need a custom format, [compare the results](docs/best-practices/how-to-control-response-quality) on a few representative conversations.
 
 ## Adding the chat template in the web admin panel
 

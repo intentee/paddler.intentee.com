@@ -1,17 +1,17 @@
 +++
 description = "Load a model into Paddler from Hugging Face, a direct URL, or a local file, and learn where downloaded models are cached and how to clear the cache."
 layout = "LayoutDocumentationPage"
-title = "Loading models and models cache"
+title = "Load and cache models"
 
 [[collection]]
-after = "docs/starting-out/using-web-admin-panel"
+after = "docs/starting-out/going-beyond-a-single-device"
 name = "documentation_pages"
-parent = "docs/starting-out/index"
+parent = "docs/paddler-in-your-project/index"
 +++
 
 Before an agent can serve requests, it needs a model. You do not set the model on the agent itself. Instead, you tell the balancer which model you want (this is part of the balancer's *desired state*), and the balancer passes that to every connected agent, which then loads the model.
 
-You can set the model through the API, or through the optional [web admin panel](docs/starting-out/using-web-admin-panel). Once a model is loaded, you can change it at any time without restarting anything (see [Model swapping](docs/starting-out/model-swapping)).
+You can set the model through the API, or through the optional [web admin panel](docs/starting-out/using-web-admin-panel). Once a model is loaded, you can change it at any time without restarting anything (see [Switch models](docs/starting-out/model-swapping)).
 
 ## Where a model can come from
 
@@ -51,7 +51,7 @@ The agent downloads the file over `http` or `https`. The URL has to be a direct,
 }
 ```
 
-The agent reads the file directly from its own disk, so nothing is downloaded. If you run a fleet, the file has to exist at that path on every agent that should serve the model.
+The agent reads the file directly from its own disk, so nothing is downloaded. In a cluster with multiple agents, the file has to exist at that path on every agent that should serve the model.
 
 ### No model
 

@@ -1,8 +1,8 @@
 +++
-description = "Learn what third party tools can be used with Paddler"
+description = "Diagnose connection, model and request failures."
 layout = "LayoutDocumentationPage"
 render = false
-title = "Third party tools support"
+title = "Troubleshooting"
 
 [[collection]]
 after = "docs/internals/index"

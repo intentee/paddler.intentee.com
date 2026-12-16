@@ -41,7 +41,28 @@
   font-weight: 650;
 }
 .documentation-page__menu__section__title {
-  padding-left: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding-left: 0.25rem;
+}
+.documentation-page__menu__section__title::before {
+  content: "";
+  flex: 0 0 0.7rem;
+  height: 0.7rem;
+  border: 1.5px solid;
+  background: var(--apricot);
+  transform: rotate(-8deg);
+}
+.documentation-page__menu__section:nth-child(3n + 2)
+  .documentation-page__menu__section__title::before {
+  background: var(--lilac);
+  border-radius: 50%;
+}
+.documentation-page__menu__section:nth-child(3n)
+  .documentation-page__menu__section__title::before {
+  background: var(--blue);
+  transform: rotate(45deg);
 }
 .documentation-page__menu__link,
 .documentation-page__toc a {
@@ -56,16 +77,21 @@
 .documentation-page__menu__link:hover,
 .documentation-page__toc a:hover {
   text-decoration: underline;
-  color: var(--green);
+  color: var(--accent);
 }
 .documentation-page__menu__link--active {
-  border-color: var(--green);
-  background: var(--sage);
-  color: var(--green);
+  border: 1.5px solid var(--ink);
+  border-radius: 0.875rem 20% 0.75rem 18%;
+  background: var(--lemon);
+  color: var(--ink);
   font-weight: 600;
 }
+.article-feedback {
+  font-size: 0.95rem;
+  margin-top: 2.5rem;
+}
 .documentation-page__related-pages {
-  margin-top: 3rem;
+  margin-top: 1.5rem;
   padding-top: 1.5rem;
   border-top: 1px solid var(--rule);
   display: grid;
@@ -75,6 +101,12 @@
 }
 .documentation-page__related-pages__link {
   display: flex;
+  align-items: center;
+  padding: 0.6rem 0.75rem;
+  color: var(--ink);
+  background: var(--linen);
+  border: 1px solid;
+  box-shadow: 2px 2px var(--ink);
   gap: 0.5rem;
   text-decoration: none;
   overflow-wrap: anywhere;
@@ -84,6 +116,7 @@
 }
 .documentation-page__related-pages__link--next {
   grid-column: 2;
+  background: var(--lilac);
   justify-content: end;
   text-align: right;
 }
@@ -140,7 +173,7 @@
     padding-inline: var(--gutter);
     height: var(--menu);
     font-weight: 550;
-    color: var(--green);
+    color: var(--accent);
   }
   .documentation-page__menu__title::after {
     content: "↓";
@@ -149,7 +182,7 @@
     display: none;
   }
   #documentation-page-menu-toggle:focus-visible + label {
-    outline: 2px solid var(--green);
+    outline: 2px solid var(--accent);
     outline-offset: -3px;
   }
   #documentation-page-menu-toggle:checked + label::after {
@@ -165,4 +198,16 @@
   .documentation-page__menu__link {
     padding-block: 0.7rem;
   }
+}
+
+.video {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+}
+.video iframe {
+  border: 0;
+  width: 100%;
+  aspect-ratio: 16 / 9;
 }

@@ -23,10 +23,6 @@ You can process prompts and responses inside your own infrastructure. You contro
 
 ## Reliability and independence
 
-Using closed-source models makes you dependent on your provider's availability and performance. An obvious risk is that when their API goes down, your AI features go down with it.
+If your model provider goes down, the features that depend on it go down too. There's a subtler risk. A model update can change how a copilot answers questions or how a support assistant talks to your customers.
 
-A less obvious but more serious issue, though, is uncontrolled updates to closed-source models.
-
-When closed-source providers update their models, it can fundamentally change how your product behaves - altering response styles, tone, and reasoning patterns that your users have come to expect. The more AI-based features you have in your product (copilots, automated customer support, natural language interfaces), the more these uncontrolled changes disrupt your entire user experience.
-
-The self-hosted approach and owning the models you use in your product make you independent from model updates and give you full control over the user experience the model creates in your product.
+With Paddler you decide when to switch models. Try a new version in a separate cluster, compare responses on real examples from your application and [switch models](docs/starting-out/model-swapping) when you're satisfied. You're also responsible for keeping the cluster available and planning for the time it takes to load each model.

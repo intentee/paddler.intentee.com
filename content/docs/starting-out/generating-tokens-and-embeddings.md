@@ -1,17 +1,17 @@
 +++
-description = "Use different endpoints to generate tokens and embeddings through API and take a look at some example payloads. Adjust the maximum time for generating a single token or embedding."
+description = "Send a chat prompt with curl, read streamed tokens and try an embedding batch."
 layout = "LayoutDocumentationPage"
-title = "Generating tokens and embeddings"
+title = "Send your first request"
 
 [[collection]]
-after = "docs/starting-out/loading-models-and-models-cache"
+after = "docs/paddler-in-your-project/for-product-teams"
 name = "documentation_pages"
 parent = "docs/starting-out/index"
 +++
 
 Use HTTP to generate tokens or embeddings. You can also [stream tokens over WebSocket](api/inference-service/websocket-endpoint).
 
-## Generating tokens using the "Continue from conversation history" endpoint.
+## Send a chat message
 
 If you followed [the basic cluster guide](docs/starting-out/set-up-a-basic-llm-cluster), leave the balancer and agent running. Open a third terminal and send a request to the inference service:
 
@@ -35,13 +35,14 @@ You can also inspect the stream with [Bruno](https://www.usebruno.com/):
 <Figure 
     alt="Testing the request to generate tokens"
     src="resources/media/generating-tokens-and-embeddings/testing-post-continue-from-conversation-history.avif"
+    width="1591" height="952"
 />
 
 The response presented in Bruno (right side in the screenshot above) shows how tokens in the response are returned as a stream.
 
-## Generating embeddings using "Generate embedding batch"
+## Send a batch of documents
 
-Paddler also comes with an endpoint to generate embeddings, documented [here](api/inference-service/generate-embedding-batch).
+Use the [embedding endpoint](api/inference-service/generate-embedding-batch) to turn documents into vectors.
 
 Before you [enable embeddings](docs/internals/how-to-enable-embeddings), be aware that this switches the entire cluster to embeddings only. The previous chat example will stop working until you switch back.
 
@@ -63,13 +64,12 @@ Match each result's `source_document_id` to the `id` you sent. In this example, 
 <Figure 
     alt="Testing the request to generate embeddings"
     src="resources/media/generating-tokens-and-embeddings/testing-post-generate-embedding-batch.avif"
+    width="1591" height="953"
 />
 
-## Customizing the maximum time for generating a single token or embedding
+## Set a timeout
 
-You can change the maximum time of generating a single token or embedding before the generation process times out.
-
-By default, this time is set to 30000 milliseconds (30 seconds). This value can be customized when running the balancer with the `--inference-item-timeout` flag (the value should be provided in milliseconds).
+The balancer waits up to 30 seconds for each token or embedding. Set `--inference-item-timeout` in milliseconds to change that limit. The [queue timeout](docs/internals/buffered-requests) controls how long a request can wait before processing begins.
 
 ## Generating tokens when embeddings are enabled
 
@@ -80,10 +80,11 @@ If you send a token generation request to the inference service's token-generati
 <Figure 
     alt="A notice that token generation is disabled in the Prompt section in the web admin panel"
     src="resources/media/generating-tokens-and-embeddings/prompt-section-disabled-tokens-notice.avif"
+    width="2168" height="408"
 />
 
-This is by design: Paddler treats agents in a cluster as single-purpose, so a cluster set to enable embeddings will not generate tokens.
+To serve both workloads at the same time, run separate clusters.
 
 ## Token classification and usage
 
-As Paddler generates a response, it classifies each token it produces by kind (content, reasoning, tool call, or undeterminable) and counts the tokens per kind. See [Token classification and usage count](docs/starting-out/token-classification-and-usage-count) for the details.
+As Paddler generates a response, it classifies each token it produces by kind (content, reasoning, tool call, or undeterminable) and counts the tokens per kind. See [Read a token stream](docs/starting-out/token-classification-and-usage-count) for the details.
