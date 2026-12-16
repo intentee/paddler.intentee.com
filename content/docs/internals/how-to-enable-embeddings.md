@@ -23,8 +23,7 @@ In the "Model" section, check the `enable_embeddings` checkbox at the bottom of 
     loading="eager"
     alt="Enabling embeddings and selecting a pooling type in the Model section"
     src="resources/media/how-to-enable-embeddings/enable-embeddings-web.avif"
-    width="1254" height="1640"
-    display_width="512"
+    width="512" height="670"
 />
 
 ## Enable embeddings through the API

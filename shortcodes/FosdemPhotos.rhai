@@ -11,8 +11,8 @@ fn template(context, props, content) {
           <span>Back in Brussels!</span>
         </a>
         <a href={selfie}>
-          <ResponsiveImage width="960" height="720"
-              sizes="auto, 18rem" src="resources/media/fosdem/selfie.webp" alt="The three of us taking a selfie in the hall at FOSDEM." />
+          <img width="960" height="720" loading="lazy"
+              src={selfie} alt="The three of us taking a selfie in the hall at FOSDEM." />
           <span>That’s us!</span>
           <img class="snapshots__heart" loading="lazy" width="400" height="400" src={context.assets.file("resources/media/fosdem/heart.webp")} alt="" />
         </a>

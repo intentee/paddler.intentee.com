@@ -1,14 +1,6 @@
 fn template(context, props, content) {
   context.assets.add("resources/css/page-homepage.css");
 
-  let watercolor = context.assets.file("resources/media/paddler-watercolor.webp");
-  let medium = context.assets.file("resources/media/paddler-watercolor-800.webp");
-  let srcset = `${medium} 800w, ${watercolor} 1312w`;
-  try {
-    let small = context.assets.file("resources/media/responsive/paddler-watercolor-480.webp");
-    srcset = `${small} 480w, ` + srcset;
-  } catch { }
-
   component {
     <LayoutMinimal>
       <div class="homepage">
@@ -23,11 +15,12 @@ fn template(context, props, content) {
             </div>
           </div>
           <div class="hero__art">
-            <img class="watercolor" fetchpriority="high"
-              srcset={srcset}
-              sizes="(max-width: 940px) min(92vw, 37rem), min(44vw, 34rem)"
-              width="1312" height="1199" src={watercolor} alt="A lone paddler in a raspberry canoe on a still lake at dawn." />
-            <img class="hero__mascot" width="145" height="291" alt="" src={context.assets.file("resources/media/fosdem/mascot.png")} />
+            <picture>
+              <source media="(max-width: 430px), (max-resolution: 1.3dppx)" srcset={context.assets.file("resources/media/paddler-watercolor-800.webp")} />
+              <img class="watercolor" fetchpriority="high" width="1312" height="1199"
+                src={context.assets.file("resources/media/paddler-watercolor.webp")} alt="A lone paddler in a raspberry canoe on a still lake at dawn." />
+            </picture>
+            <img class="hero__mascot" width="145" height="291" alt="" src={context.assets.file("resources/media/fosdem/mascot.webp")} />
           </div>
         </section>
         <section class="chapter routing">
@@ -41,8 +34,7 @@ fn template(context, props, content) {
         </section>
         <figure class="dashboard">
           <a href={context.link_to("docs/starting-out/using-web-admin-panel")}>
-            <ResponsiveImage width="2316" height="773" sizes="auto, min(92vw, 69.5rem)"
-              src="resources/media/using-web-admin-panel/paddler-dashboard.avif" alt="Explore the Paddler dashboard, with agent status, model and queue information." />
+            <img loading="lazy" width="2316" height="773" src={context.assets.file("resources/media/using-web-admin-panel/paddler-dashboard.avif")} alt="Explore the Paddler dashboard, with agent status, model and queue information." />
             <span>Explore the web admin panel →</span>
           </a>
         </figure>

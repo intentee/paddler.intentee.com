@@ -1,18 +1,3 @@
-// Poet preloads every font referenced by a stylesheet. The browser can
-// request captions and body italics on demand where they are actually used.
-fn page_assets(tags) {
-  let result = "";
-  for tag in tags.split(">") {
-    if tag == "" { continue; }
-    if tag.starts_with("<link rel=\"preload\"") &&
-        (tag.contains("/caveat-") || tag.contains("/inter-latin-wght-italic_")) {
-      continue;
-    }
-    result += tag + ">";
-  }
-  result
-}
-
 fn template(context, props, content) {
   context.assets.add("resources/css/layout-minimal.css");
 
@@ -38,7 +23,7 @@ fn template(context, props, content) {
           context.front_matter.description
         }}>
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <meta property="og:image" content={context.assets.file("resources/media/og-image.png")}>
+        <meta property="og:image" content={context.assets.file("resources/media/og-image.webp")}>
         <meta property="og:type" content="website">
         <meta property="og:url" content={context.reference.canonical_link}>
 
@@ -51,7 +36,7 @@ fn template(context, props, content) {
             `${context.front_matter.title} - ${base_title}`
           }
         }</title>
-        {page_assets(context.assets.render())}
+        {context.assets.render()}
       </head>
       <body>
         <div class="page">
