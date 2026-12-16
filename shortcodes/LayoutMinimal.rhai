@@ -36,7 +36,7 @@ fn template(context, props, content) {
       </head>
       <body>
         <div class="page">
-          <nav class="page-navigation">
+          <nav class="page-navigation" aria-label="Main">
             <div class="page-navigation__track">
               <a class="page-navigation__link page-navigation__link--site-name" href={context.link_to("index")}>
                 Paddler
@@ -74,7 +74,7 @@ fn template(context, props, content) {
               href="https://github.com/intentee/paddler"
               target="_blank"
             >
-              <img alt="GitHub" src={context.assets.file("resources/media/logo-github.svg")}>
+              <img alt="GitHub" src={context.assets.file("resources/media/logo-github.svg")}><span aria-hidden="true">GitHub ↗</span>
             </a>
           </nav>
           <main class="page-main">
@@ -113,7 +113,7 @@ fn template(context, props, content) {
                 href="https://www.youtube.com/@intentee"
                 target="_blank"
               >
-                <img alt="YoutTube" src={context.assets.file("resources/media/logo-yt.svg")}>
+                <img alt="YouTube" src={context.assets.file("resources/media/logo-yt.svg")}>
               </a>
             </div>
           </footer>

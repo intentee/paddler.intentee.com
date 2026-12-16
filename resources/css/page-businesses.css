@@ -1,6 +1,5 @@
 .page-businesses {
-  justify-content: center;
-  max-width: 80ch;
-  padding: var(--spacing-2x) var(--spacing-base);
-  width: 100%;
+  margin-inline: auto;
+  max-width: 48rem;
+  padding: clamp(2rem, 6vw, 5rem) var(--gutter);
 }

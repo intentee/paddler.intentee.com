@@ -27,30 +27,26 @@ fn render_menu(context, node, level, nested) {
 fn template(context, props, content) {
   context.assets.add("resources/css/layout-documentation-page.css");
   context.assets.add("resources/ts/global-scroll-into-view.ts");
-  // context.speculation.next(context.collection("documentation_pages").hierarchy.next_after(context.basename));
 
   let menu_hierarchy = context.primary_collection.hierarchy;
 
   component {
     <LayoutMinimal>
       <div class="documentation-page">
-        <div class="documentation-page__menu">
+        <nav class="documentation-page__menu" aria-label="Articles">
           <input id="documentation-page-menu-toggle" type="checkbox">
           <label
             class="documentation-page__menu__title"
             for="documentation-page-menu-toggle"
-          >{switch context.primary_collection.name {
-            // _ => error(`Collection not handled: "${context.primary_collection.name}"`),
-            _ => "Menu",
-          }}</label>
+          >Menu</label>
           <div class="documentation-page__menu__content">
             {render_hierarchy(
               menu_hierarchy,
               render_menu.curry(context)
             )}
           </div>
-        </div>
-        <nav class="documentation-page__toc">
+        </nav>
+        <nav class="documentation-page__toc" aria-label="On this page">
           <div class={clsx(#{
             "documentation-page__toc__content": true,
             "documentation-page__toc__content--empty": context.table_of_contents.headings.is_empty(),
