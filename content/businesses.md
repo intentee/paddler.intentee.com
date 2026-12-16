@@ -4,15 +4,11 @@ layout = "PageBusinesses"
 title = "Paddler for enterprises and startups"
 +++
     
-Users and businesses need privacy, reliability, cost control, and an option to be independent of closed-source providers - all provided by open source AI.
-    
-    
-Paddler is an open source LLMOps platform for:
-- Product teams that need reliable model performance and consistent user experience
-- DevOps / LLMOps teams that need to deploy and run models at scale
-- Organizations that handle sensitive data with high compliance requirements
-- And everyone who wants to have predictable AI costs
+Paddler lets you run open-source language models on your own infrastructure. You choose when to update a model, how much computing capacity to pay for and where to process your users' data.
 
+- [Product teams](docs/paddler-in-your-project/for-product-teams) can use a single inference API as the number of servers grows.
+- [Operations teams](docs/paddler-in-your-project/for-ops-teams) can manage models, monitor capacity and distribute requests across machines.
+- Organizations handling sensitive data can keep prompts and responses on their own network and manage access to the servers.
 
 If you're interested in using Paddler at your company and need to learn more:
 - Reach out to us at <a href="mailto:paddler@intentee.com">paddler@intentee.com</a>

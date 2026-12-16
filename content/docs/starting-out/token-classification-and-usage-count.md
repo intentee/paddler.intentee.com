@@ -22,9 +22,9 @@ Paddler classifies each generated token into one of four kinds:
 
 ## Where to find token usage
 
-Token usage arrives at the very end of a generation stream, in the terminal `Done` event, inside its `usage` field:
+The final `Done` message reports token counts. This excerpt shows just the `usage` field:
 
-```JSON
+```
 "usage": {
   "prompt_tokens": 318,
   "cached_prompt_tokens": 0,

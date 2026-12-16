@@ -1,5 +1,5 @@
 +++
-description = "Constrain model output with GBNF grammars or JSON Schema. Force the model to produce only valid JSONs and other structured formats you can describe."
+description = "Constrain model output with GBNF grammars or JSON Schema. Force the model to produce valid JSON and other structured formats you can describe."
 layout = "LayoutDocumentationPage"
 title = "Using grammars"
 

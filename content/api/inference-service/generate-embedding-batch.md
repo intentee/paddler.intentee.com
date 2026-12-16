@@ -9,14 +9,11 @@ name = "api_pages"
 parent = "api/inference-service/index"
 +++
 
-This endpoint allows you to generate batches of embeddings for a given content. To use it, you need first to ensure you have embeddings enabled (see: [How to enable embeddings](docs/internals/how-to-enable-embeddings) for more information).
+[Enable embeddings](docs/internals/how-to-enable-embeddings) before sending a batch. This disables token generation across the cluster.
 
-You need to give each document a unique ID because the embedding will not be returned in the same order as in the input. 
-This is because the agents will generate the embeddings in parallel. To match them with your original documents, you need to match `source_document_id` field in the resulting endpoint with the `id` field of your input document.
+Give each document a unique `id`. Paddler splits the batch into chunks based on the agent count and the configured `embedding_batch_size` and distributes the work across available agents. Results can arrive out of order. Match each `source_document_id` to the original document's `id`.
 
-Paddler will divide the input batch roughly into context-size chunks and distribute them evenly between the available agents.
-
-Those requests use the Paddler's buffer, so if you need to generate a lot of embeddings, you likely need to increase the `--max-buffered-requests` and `--buffered-request-timeout` parameters of the balancer by a lot.
+Embedding requests use the same [request buffer](docs/internals/buffered-requests) as token generation. Monitor queue depth and timeouts when testing larger batches.
 
 ## Endpoint
 
@@ -59,6 +56,8 @@ This is how Paddler normalizes the generated embedding before it's sent back to 
 
 ### Success
 
+The example vector is shortened to two values for readability.
+
 ```JSON
 {
   "Response": {
@@ -69,7 +68,6 @@ This is how Paddler normalizes the generated embedding before it's sent back to 
         "Embedding": {
           "embedding": [
             0.007884996,
-            // ...,
             -0.030835055
           ],
           "normalization_method": "L2",

@@ -11,11 +11,13 @@ parent = "docs/best-practices/index"
 
 ## Setting the appropriate number of slots
 
-Generally, the optimal way is to run each agent on a separate device and give it some slots to handle the incoming requests concurrently. 
+Start with one agent per device and try four slots. Each slot can handle one request at a time.
 
-It's up to you to define how many slots each agent should have, and it's best to run some benchmarks to determine that number. Start with something on the lower range, like 4 or 8, and observe how the incoming requests are handled.
+1. Send a mix of prompts and response lengths typical of your application. Increase the number of simultaneous clients, keeping the model and hardware fixed.
+2. Measure time to first token and total response time. Compare busy slots (`paddler_slots_processing`) with total slots (`paddler_slots_total`) and watch queue depth (`paddler_requests_buffered`). See [Reporting metrics](docs/starting-out/reporting-metrics).
+3. Repeat with eight slots if your hardware has enough memory. Keep the setting that serves the most requests within your latency target.
 
-If all slots are busy, Paddler's balancer will start buffering the incoming requests, which is another aspect of handling the load you can customize.
+If all slots stay busy and the queue keeps growing, more buffer space will only let more requests wait. Add capacity or reduce the rate of incoming requests.
 
 ## Buffering requests
 
@@ -28,16 +30,13 @@ Paddler starts with some default values, but you can customize both of these num
 
 ### Customizing the buffer
 
-The maximum number of requests is the requests limit the buffer can keep inside at a given moment. Once this number is reached, all new requests will be rejected with the 503 error ([Service Unavailable](https://http.cat/status/503)).
-
-You can run some benchmarks by changing this number when running the balancer with the `--max-buffered-requests` flag, for example:
+A full queue causes a `503 Service Unavailable` error. For short bursts, try increasing the limit and check whether the queue drains fast enough:
 
 ```bash
 paddler balancer --inference-addr 127.0.0.1:8061 --management-addr 127.0.0.1:8060 --max-buffered-requests 100
 ```
 
-Set the maximum number of requests in close relation to the maximum time a request can stay in the buffer before timing out and being dropped (with the 504 error ([Gateway Timeout](https://http.cat/status/504))). 
-You can adjust it when running the balancer with the `--buffered-request-timeout` flag (the value is provided in milliseconds):
+A request that waits too long causes a `504 Gateway Timeout` error. If your application can tolerate a longer wait, set the timeout in milliseconds. This example allows 30 seconds in the queue:
 
 ```bash
 paddler balancer --inference-addr 127.0.0.1:8061 --management-addr 127.0.0.1:8060 --buffered-request-timeout 30000
@@ -47,4 +46,4 @@ paddler balancer --inference-addr 127.0.0.1:8061 --management-addr 127.0.0.1:806
 
 Requests that generate embeddings are also load-balanced and buffered by Paddler. 
 
-Because these requests can take much more time to get processed than token generation, you will likely need to increase the `--max-buffered-requests` and `--buffered-request-timeout` parameters by a lot when you need to generate embeddings.
+Benchmark the batch sizes and document lengths your application sends. Check whether requests are timing out in the queue or during processing before adjusting [the two timeouts](docs/internals/buffered-requests).

@@ -10,23 +10,18 @@ parent = "docs/migrating-to-paddler/index"
 
 ## How to use OpenAI-style API?
 
-First, you can check how to [setup a basic llm cluster](docs/starting-out/set-up-a-basic-llm-cluster).
-
-Then, to start Paddler with an OpenAI-style API service, you can add the `--compat-openai-addr` parameter to the
-`paddler balancer` command. This will start the compatibility service that will listen on the specified address and port.
+When following the [basic cluster guide](docs/starting-out/set-up-a-basic-llm-cluster), use this command in terminal 1 to enable the OpenAI-compatible service from the start:
 
 ```bash
-paddler balancer 
-    --compat-openai-addr 127.0.0.1:8070
-    --inference-addr 127.0.0.1:8061 
-    --management-addr 127.0.0.1:8060
+paddler balancer --compat-openai-addr 127.0.0.1:8070 \
+  --inference-addr 127.0.0.1:8061 \
+  --management-addr 127.0.0.1:8060 \
+  --web-admin-panel-addr 127.0.0.1:8062
 ```
 
-It is intentionally started at a separate address from the main inference service, to prevent any conflicts with the endpoint, and parameter names.
+If you already started the example cluster, stop the agent and balancer first. Restart the balancer with the command above, then start the agent again. The default in-memory configuration is lost on restart, so [reload the model in the panel](docs/starting-out/using-web-admin-panel). If you use a [state database](docs/starting-out/running-the-balancer-with-state-database), keep your existing database flag.
 
-It still uses exactly the same Paddler stack internally (with [buffered requests](docs/internals/buffered-requests), 
-[chat templates](docs/internals/chat-templates), etc.), so you can use all the features of Paddler. The only difference
-is the format of the requests and responses, and the API endpoints. 
+The compatibility service has its own address to avoid conflicts with the native API. Both services use the same [request buffer](docs/internals/buffered-requests), [chat templates](docs/internals/chat-templates) and agents.
 
 ## How does it work?
 
@@ -64,7 +59,7 @@ Luckily, they do not update their API very often, but still, this is something t
                     <li><code>max_completion_tokens</code></li>
                     <li><code>messages</code></li>
                     <li><code>stream</code></li>
-                    <li><code>stream options</code></li>
+                    <li><code>stream_options</code></li>
                     <li><code>tools</code></li>
                 </ul>
             </td>
@@ -106,11 +101,13 @@ Luckily, they do not update their API very often, but still, this is something t
 
 ## Token usage
 
+The examples below show only the relevant fields from the requests and responses.
+
 Both compatibility endpoints report token usage in OpenAI's own format. The numbers come from Paddler's per-kind token counting (see [Token classification and usage count](docs/starting-out/token-classification-and-usage-count)); the compatibility service simply renames the fields to match OpenAI.
 
 For `/v1/chat/completions`, the response carries a `usage` object:
 
-```JSON
+```
 "usage": {
   "prompt_tokens": 318,
   "completion_tokens": 47,
@@ -127,13 +124,13 @@ For `/v1/chat/completions`, the response carries a `usage` object:
 
 In non-streaming requests it is always present. In streaming requests it is sent as a final chunk only if you ask for it, using `stream_options`:
 
-```JSON
+```
 "stream_options": { "include_usage": true }
 ```
 
 For `/v1/responses`, the completed response carries a `usage` object with the Responses API field names:
 
-```JSON
+```
 "usage": {
   "input_tokens": 318,
   "input_tokens_details": { "cached_tokens": 0 },

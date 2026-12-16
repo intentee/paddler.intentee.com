@@ -25,26 +25,9 @@ Path: /api/v1/inference_socket
 
 ## Protocol
 
-Paddler's protocol is similar to [JSON-RPC](https://www.jsonrpc.org/) in a sense that if follows the general
-idea of giving each request a unique ID and returning a response with the same ID.
+Connect to `ws://127.0.0.1:8061/api/v1/inference_socket` for a local cluster. Like [JSON-RPC](https://www.jsonrpc.org/), Paddler associates each response with a request ID. Wrap the HTTP parameters in a `Request` object with a unique `id` and a `request` keyed by method name. See the complete examples below.
 
-The primary difference is, to simplify the protocol, Paddler requires the same arguments as with the HTTP API, just
-wrapped in an additional envelope with the ID of the request. For example:
-
-```JSON
-{
-    "Request": {
-        "id":"123456",
-        "request": {
-            "<MethodName>": {
-                // parameters
-            }
-        }
-    }
-}
-```
-
-The response envelope looks like this:
+Responses for different requests can arrive interleaved. Match `request_id` to the ID you sent. For example, one token for request `123456` looks like this:
 
 ```JSON
 {
@@ -52,7 +35,7 @@ The response envelope looks like this:
         "generated_by": "agent-1",
         "request_id": "123456",
         "response": {
-            // response data
+            "GeneratedToken": { "ContentToken": "Hello" }
         }
     }
 }
@@ -72,10 +55,10 @@ You only need to wrap the request in the envelope and pass it to the WebSocket e
         "request": {
             "ContinueFromConversationHistory": {
                 "add_generation_prompt": true,
-                "enable_thinking": true,
+                "enable_thinking": false,
                 "max_tokens": 400,
                 "conversation_history": [
-                    // ...
+                    {"role": "user", "content": "Hello, how are you?"}
                 ]
             }
         }
@@ -105,7 +88,7 @@ Same as above, but you can follow input/output specification of the
 }
 ```
 
-You can know that the request is done when you receive the `Done` message, which carries the token usage:
+For either method, a successful stream ends with a `Done` message carrying token usage:
 
 ```JSON
 {

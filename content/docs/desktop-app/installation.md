@@ -53,7 +53,14 @@ There are two Linux binaries available, depending on your system's glibc version
 - `paddler-gui-bin-linux-libc2.35-amd64` — for glibc 2.35+ (e.g. Ubuntu 22.04 LTS).
 - `paddler-gui-bin-linux-libc2.39-amd64` — for glibc 2.39+ (e.g. Ubuntu 24.04 LTS).
 
-If unsure, check your glibc version with `ldd --version`.
+Check your glibc version with `ldd --version`. From the directory where you saved the binary, make it executable and launch it. For example, for the glibc 2.35 build:
+
+```bash
+chmod +x paddler-gui-bin-linux-libc2.35-amd64
+./paddler-gui-bin-linux-libc2.35-amd64
+```
+
+If you chose the 2.39 build, use that filename in both commands. Once the home screen appears, [start or join a cluster](docs/desktop-app/using-the-desktop-app).
 
 ## Building from source
 

@@ -9,14 +9,14 @@ name = "documentation_pages"
 parent = "docs/internals/index"
 +++
 
-You can enable embeddings either in the web admin panel or through API.
+Enabling embeddings disables token generation for the entire cluster. If you're serving chat requests, use a separate cluster for embeddings or switch modes when you’re ready to stop serving chat.
 
 ## Enabling embeddings in the web admin panel
 
 In the "Model" section, check the `enable_embeddings` checkbox at the bottom of the inference parameters list. You can also select the pooling type from the dropdown. Next, apply your changes.
 
 <Figure 
-    alt="Testing the request to generate tokens"
+    alt="Enabling embeddings and selecting a pooling type in the Model section"
     src="resources/media/how-to-enable-embeddings/enable-embeddings-web.avif"
 />
 
@@ -28,6 +28,6 @@ Pooling type can also be specified in that request.
 
 ## Mixing embedding and generation requests
 
-An agent processes either token generation requests or embedding requests at a time, but not both. If an embedding request reaches an agent currently generating tokens, it is rejected.
+The setting applies to every agent connected to the balancer. Adding more agents to the same cluster won't let you serve both kinds of requests at once.
 
-In a multi-agent fleet, the balancer routes embedding requests to an idle agent. With a single agent serving mixed (tokens and embeddings) traffic, you may expect occasional rejections when an embedding request overlaps with active generation; adding more agents resolves this.
+While embeddings are enabled, HTTP token generation requests return `501 Not Implemented`. To resume generation, clear `enable_embeddings`, apply your changes and wait for the agents to load a model that supports generation.

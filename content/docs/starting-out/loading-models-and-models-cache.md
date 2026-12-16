@@ -15,11 +15,11 @@ You can set the model through the API, or through the optional [web admin panel]
 
 ## Where a model can come from
 
-Paddler can load a model from three kinds of source. In the API, the `model` field takes one of the following forms (the same forms also apply to `multimodal_projection` if you're using [multimodal models](docs/starting-out/using-multimodal-models)):
+The examples below show just the model field from the [full request](api/management-service/put-balancer-desired-state). In the API, the `model` field takes one of the following forms (the same forms also apply to `multimodal_projection` if you're using [multimodal models](docs/starting-out/using-multimodal-models)):
 
 ### Hugging Face
 
-```JSON
+```
 "model": {
   "HuggingFace": {
     "repo_id": "unsloth/Qwen3.5-0.8B-GGUF",
@@ -33,7 +33,7 @@ The agent downloads the file from Hugging Face. Hugging Face files are kept in t
 
 ### A direct download URL
 
-```JSON
+```
 "model": {
   "Url": {
     "url": "https://example.com/models/my-model.gguf"
@@ -45,7 +45,7 @@ The agent downloads the file over `http` or `https`. The URL has to be a direct,
 
 ### A local file on the agent
 
-```JSON
+```
 "model": {
   "LocalToAgent": "/path/to/your/model.gguf"
 }
@@ -55,7 +55,7 @@ The agent reads the file directly from its own disk, so nothing is downloaded. I
 
 ### No model
 
-```JSON
+```
 "model": "None"
 ```
 

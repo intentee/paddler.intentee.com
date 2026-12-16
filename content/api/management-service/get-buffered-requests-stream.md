@@ -9,9 +9,7 @@ name = "api_pages"
 parent = "api/management-service/index"
 +++
 
-Similarly to the `/api/v1/buffered_requests`, this endpoint gives you the list of the requests currently being buffered but in a form of a stream of [server sent events (SSE)](https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events). 
-
-Every time the number of buffered requests changes, a new event is sent.
+Each time the queue length changes, the service sends the current count in `buffered_requests_current` as a [server-sent event](https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events). For a single snapshot, use [Get buffered requests](api/management-service/get-buffered-requests).
 
 ## Endpoint
 

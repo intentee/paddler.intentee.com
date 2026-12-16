@@ -13,14 +13,11 @@ Paddler comes with a built-in web admin panel that offers a convenient way to ma
 
 ## Enabling the web admin panel
 
-You can enable the web admin panel when starting the balancer by adding the `--web-admin-panel-addr` flag followed by the address and port where you want to access the panel from. 
-Let's continue our example of [setting up the basic LLM cluster locally](docs/starting-out/set-up-a-basic-llm-cluster), and start the balancer with the web admin panel enabled on port 8062:
+If you followed [the basic cluster guide](docs/starting-out/set-up-a-basic-llm-cluster), your panel is already running. Open [the Dashboard](http://127.0.0.1:8062) in your browser.
 
-```bash
-paddler balancer --inference-addr 127.0.0.1:8061 --management-addr 127.0.0.1:8060 --web-admin-panel-addr 127.0.0.1:8062
-```
+If you enabled the panel in the [desktop app](docs/desktop-app/using-the-desktop-app), use the button in the cluster manager’s window to open it in your browser.
 
-Next, navigate to 127.0.0.1:8062 in your web browser to access the panel. The first thing you'll see is the panel's Dashboard, showing you your current cluster setup.
+For other CLI setups, include `--web-admin-panel-addr 127.0.0.1:8062` when starting the balancer. If a balancer is already running on the same ports, stop it before restarting it with the flag. Save your settings first if you're running without a [state database](docs/starting-out/running-the-balancer-with-state-database).
 
 ## Navigating the web admin panel
 
@@ -41,7 +38,7 @@ This is the main page that gives you an overview of your cluster, including all 
 - A list of all agents currently connected to the management service, including their names, the number of slots, and the model and its metadata.
 
 <Note>
-    The dashboard is a living creature. It reflects the changes in your cluster in real-time, especially the number of requests that the buffer currently holds, and the current usage of slots.
+    The Dashboard updates live. Watch the number of busy slots and queued requests as you send prompts.
 </Note>
 
 Once you have a model added, you will also see the model name and its metadata next to each agent (click the "Metadata" button to preview it). 
@@ -73,7 +70,7 @@ Finally, if there are any issues with processing the requests, you see an "Issue
     src="resources/media/using-web-admin-panel/paddler-model.avif"
 />
 
-This section allows you to provide paths to the models you want to use. 
+If you’re trying Paddler for the first time, [load the small Qwen model from the basic cluster guide](docs/starting-out/set-up-a-basic-llm-cluster).
 Paddler uses llama.cpp internally, so it supports all models in the GGUF format that llama.cpp supports. 
 
 You can point to a model in three ways: a Hugging Face file URL, a direct download (`http(s)`) URL, or a local file on the agent's machine, for example `agent:///path/to/your/model.gguf`. 

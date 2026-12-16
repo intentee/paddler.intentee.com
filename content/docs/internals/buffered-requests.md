@@ -35,19 +35,16 @@ This time is the maximum time a request can stay in the buffer before it times o
 paddler balancer --inference-addr 127.0.0.1:8061 --management-addr 127.0.0.1:8060 --buffered-request-timeout 30000
 ```
 
-The entire request can take more than the `--buffered-request-timeout` time - this value only applies to the time the request spends in the buffer. Once the request is dequeued from the buffer, it will be processed normally, and the time won't be limited anymore. 
-
-For example, once the request starts to respond with inference tokens, it means it is no longer in the buffer and can take as long as it needs to finish processing.
-
+The buffer timeout only limits how long the request waits for a slot. Once processing starts, `--inference-item-timeout` limits the wait for each token or embedding (30 seconds by default). A response can take longer than either timeout in total.
 
 ## Buffering requests when generating embeddings
 
 Requests that generate embeddings are also load-balanced and buffered by Paddler. 
 
-Because these requests can take much more time to get processed than token generation, you will likely need to increase the `--max-buffered-requests` and `--buffered-request-timeout` parameters by a lot when you need to generate embeddings.
+Test with representative batch sizes and document lengths before [adjusting the queue limits](docs/best-practices/how-to-handle-the-load).
 
 ## Buffering requests and autoscaling groups
 
-Buffering is useful not only during periods of high traffic, but it can also be used with autoscaling groups (including scaling from zero hosts). For example, if you have an autoscaler setting up an additional server, putting the incoming requests on hold in the buffer might give them a chance to be handled even though there might be no available instance with an agent at the moment the requests were issued.
+If your autoscaler starts a new server, the balancer can queue requests while the agent starts and loads the model. This can be useful when scaling from zero, for example in a staging environment.
 
-A specific use case is when you have an autoscaling group that scales up from zero hosts. In this case, the balancer will buffer the requests until an instance is started. This is particularly useful when you have a low traffic environment (like a staging server) where you don't want to have expensive GPU instances running all the time, but you still want to be able to handle requests when they come in.
+Measure how long it takes to bring an agent online, including any model download. If that takes longer than the queue timeout, the first requests can expire. Keep an agent ready if your clients can't wait that long.

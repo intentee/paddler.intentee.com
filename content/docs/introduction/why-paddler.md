@@ -1,5 +1,5 @@
 +++
-description = "Discover the value of self-hosting LLMs with Paddler, including how to control and predict costs, ensure data privacy, and be independent from changes in closed-source models."
+description = "Discover the value of self-hosting LLMs with Paddler, including how to control and predict costs, manage data privacy, and be independent from changes in closed-source models."
 layout = "LayoutDocumentationPage"
 title = "Why Paddler?"
 
@@ -13,14 +13,13 @@ Paddler helps you host open-source models on your own infrastructure.
 
 ## Cost control
 
-Using closed-source services like OpenAI or Anthropic forces you into depending on their per-token pricing, which you don't have control over and can't fully predict.
+With a hosted API, what you pay can vary with every token your users send and receive. When you host a model yourself, you decide what hardware to buy or rent and when to add capacity.
 
-With self-hosting, the costs are fixed and predictable. With enough scale, using a self-hosting approach comes with lower costs than the closed-source alternatives.
-
+To compare costs, include hardware, energy and maintenance. How much you use the machines makes a difference, especially if they're idle for long periods.
 
 ## Data privacy
 
-Using models you own on your own infrastructure means you can eliminate third-party data processing. Your organization's and users' data never leaves your infrastructure. This keeps the data more secure and, more importantly, gives you full control over how the security around data is deployed. It helps you stay aligned with compliance requirements.
+You can process prompts and responses inside your own infrastructure. You control who has access to the servers and what your applications log or send to third parties.
 
 ## Reliability and independence
 

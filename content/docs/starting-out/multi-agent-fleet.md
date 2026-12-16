@@ -13,7 +13,7 @@ Previously, we've started Paddler locally with a single agent. Let's now learn h
 
 ## Starting the balancer with the web admin panel enabled
 
-Let's start by running the balancer with the web panel enabled, so that we can observe the newly added agents in the panel. Exactly as we did before, we will run the following command in the terminal, specifying the inference address and management services addresses and ports, as well as the address and port where we want to access the web admin panel from:
+If you're continuing from the basic cluster guide, keep the balancer running and stop the previous agent with `Ctrl+C`. If you're starting from scratch, run this command once:
 
 ```bash
 paddler balancer --inference-addr 127.0.0.1:8061 --management-addr 127.0.0.1:8060 --web-admin-panel-addr 127.0.0.1:8062
@@ -21,9 +21,7 @@ paddler balancer --inference-addr 127.0.0.1:8061 --management-addr 127.0.0.1:806
 
 ## Starting the first agent
 
-Since no agents are registered yet, the dashboard is empty, and you can see the "No agents registered yet" information at the bottom. 
-Let's start our first agent in a new terminal window.
-To run an agent, we need it to be able to reach the management service in the balancer (by providing the management service address and port; in our example, it is `127.0.0.1:8060`), and we need to define the number of slots. Naming an agent is optional, but useful when we want to distinguish different agents in the web admin panel or API. We'll name our first agent simply "agent-1", and start it with 4 slots:
+Open [the Dashboard](http://127.0.0.1:8062). In another terminal, start an agent with four slots. Giving it a name makes it easier to follow in the Dashboard and API.
 
 ```bash
 paddler agent --management-addr 127.0.0.1:8060 --slots 4 --name agent-1
@@ -53,7 +51,7 @@ Open another window, and run:
 paddler agent --management-addr 127.0.0.1:8060 --slots 4 --name agent-3
 ```
 
-We now have a fleet of three agents, each distinguishable by its custom name, connected to the balancer in the management service via a WebSocket connection. The balancer will distribute the incoming requests evenly between the agents. 
+We now have a fleet of three agents, each distinguishable by its custom name, connected to the balancer in the management service via a WebSocket connection. The balancer routes incoming requests to available agents.
 
 ## Testing the request distribution
 
@@ -65,4 +63,4 @@ We'll load the model from Hugging Face by providing the model's link `https://hu
 
 As soon as Paddler downloads the model, you'll notice the model's name on the dashboard.
 
-That's all we need to start testing. Now, let's open the dashboard in one web browser tab, and the "Prompt" page in at least two other tabs. In each of the "Prompt" tabs, we'll enter a prompt and submit it. The balancer will distribute the requests evenly between the agents, and you can see which agent is processing each request on the dashboard.
+That's all we need to start testing. Now, let's open the dashboard in one web browser tab, and the "Prompt" page in at least two other tabs. In each of the "Prompt" tabs, we'll enter a prompt and submit it. Watch the Dashboard to see which agents handle the requests. Two requests may use two slots on the same agent. Try several concurrent prompts to see how the distribution changes as slots fill up.

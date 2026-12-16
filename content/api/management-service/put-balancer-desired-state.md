@@ -56,17 +56,17 @@ Path: /api/v1/balancer_desired_state
 
 ### Model sources
 
-The `model` (and `multimodal_projection`) field selects where the model comes from. The example above uses Hugging Face; the other accepted forms are:
+The `model` (and `multimodal_projection`) field selects where the model comes from. The example above uses Hugging Face; the following fragments show how to replace just the `model` field in the full payload above.
 
-```json
+```
 "model": { "Url": { "url": "https://example.com/models/my-model.gguf" } }
 ```
 
-```json
+```
 "model": { "LocalToAgent": "/path/to/your/model.gguf" }
 ```
 
-```json
+```
 "model": "None"
 ```
 
@@ -74,4 +74,4 @@ A `Url` model is downloaded over `http(s)` — a direct link to the `.gguf` file
 
 ## Response
 
-Responds with `204 No Content` if the request was successful.
+`204 No Content` means the balancer accepted the desired state. The agents may still be loading the model. [Check each agent](api/management-service/get-agents) for `state_application_status`, `model_path` and `issues` before sending requests.

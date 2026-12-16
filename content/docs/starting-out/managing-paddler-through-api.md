@@ -9,12 +9,6 @@ name = "documentation_pages"
 parent = "docs/starting-out/index"
 +++
 
-API documentation is [here](api/introduction/using-paddler-api).
+Use the [management API](api/introduction/using-paddler-api) on port `8060` to [select a model](api/management-service/put-balancer-desired-state) and [check the agents](api/management-service/get-agents). Agents use a separate WebSocket connection to the same service.
 
-You can manage your entire Paddler setup (using Management service) and connect to Paddler to generate tokens and embeddings (using Inference service) via API.
-
-Requests to the Inference service can be sent through either WebSocket or REST.
-
-The Management service can be managed through REST. 
-
-Although the Management service does offer a WebSocket connection, it is reserved for agents to maintain a persistent connection with the balancer.
+Applications use the inference service on port `8061` by default. You can [generate tokens over HTTP](api/inference-service/continue-from-conversation-history) or [WebSocket](api/inference-service/websocket-endpoint). Use HTTP for [embedding batches](api/inference-service/generate-embedding-batch).

@@ -24,21 +24,11 @@ Path: /api/v1/continue_from_conversation_history
 ```JSON
 {
     "add_generation_prompt": true,
-    "enable_thinking": true,
+    "enable_thinking": false,
     "max_tokens": 400,
     "conversation_history": [
-        {
-            "role": "system",
-            "content": "You are a helpful assistant."
-        },
-        {
-            "role": "user",
-            "content": "Hello, how are you?"
-        },
-        {
-            "role": "assistant",
-            "content": "I'm fine, thank you! How can I assist you today?"
-        }
+        {"role": "system", "content": "You are a helpful assistant."},
+        {"role": "user", "content": "Hello, how are you?"}
     ]
 }
 ```
@@ -57,10 +47,22 @@ Array of all the previous conversation messages.
 
 #### `enable_thinking`
 
-If you are using a model that supports thinking (like DeepSeek, or Qwen), this will enable the thinking mode.
+Set this to `true` for thinking mode if the model and its chat template support it. For subsequent turns, keep the previous assistant message in the format expected by that template. For example, a template that expects inline `&lt;think&gt;` tags can receive this history:
 
-If you enable this mode you need to send the `thinking` part of the messages in the `conversation_history` array (the part between `&lt;think&gt;` and `&lt;/think&gt;`) alongside the rest of the messages.
+```JSON
+{
+    "add_generation_prompt": true,
+    "enable_thinking": true,
+    "max_tokens": 400,
+    "conversation_history": [
+        {"role": "user", "content": "What is 2 + 2?"},
+        {"role": "assistant", "content": "<think>Two pairs make four.</think>\n4"},
+        {"role": "user", "content": "And if I double that?"}
+    ]
+}
+```
 
+Each message has a `role` and `content`. There is no separate `thinking` field.
 
 #### `grammar`
 
@@ -186,7 +188,7 @@ An example payload with the function calling might look like this:
 }
 ```
 
-And the possible response:
+Each `ToolCallToken` in the stream contains a fragment of text. Concatenate the fragments in order for the same request. The result depends on the model's template and might look like this:
 
 ```txt
 <tool_call>
@@ -199,6 +201,8 @@ And the possible response:
 }
 </tool_call>
 ```
+
+For parsed arguments, set `parse_tool_calls` to `true` and handle the [structured tool call results](docs/starting-out/using-function-calling).
 
 ## Sending requests with a grammar
 

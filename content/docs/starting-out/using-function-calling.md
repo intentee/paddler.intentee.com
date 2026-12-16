@@ -13,7 +13,7 @@ The [Continue from conversation history](api/inference-service/continue-from-con
 
 To use function calling, add your functions in the optional `tools` parameter in your request. They are added to the prompt according to the model's chat template (usually to the system prompt) and processed by the model.
 
-When the model makes a tool call, by default it is streamed back as raw text, and **the exact format depends on the model**: different models emit different shapes (for example, a `&lt;tool_call&gt;{...}&lt;/tool_call&lt;` block, or a `&lt;function=...&gt;` style). The format is decided by the model you load. For a single, consistent parsed result regardless of the model, set `parse_tool_calls` to `true` (see "Structured tool calls" below).
+When the model makes a tool call, by default it is streamed back as raw text, and **the exact format depends on the model**: different models emit different shapes (for example, a `&lt;tool_call&gt;{...}&lt;/tool_call&gt;` block, or a `&lt;function=...&gt;` style). The format is decided by the model you load. For a single, consistent parsed result regardless of the model, set `parse_tool_calls` to `true` (see "Structured tool calls" below).
 
 Paddler validates each parsed tool call's arguments against the JSON Schema you provide in the function's `parameters`.
 

@@ -9,7 +9,7 @@ name = "documentation_pages"
 parent = "docs/starting-out/index"
 +++
 
-Paddler provides reporting metrics to help you monitor your setup. You can either scrap the `/metrics` endpoint to obtain metrics in the Prometheus format, or ask Paddler to push StatsD metrics to a given address.
+Paddler provides reporting metrics to help you monitor your setup. You can either scrape the `/metrics` endpoint to obtain metrics in the Prometheus format, or ask Paddler to push StatsD metrics to a given address.
 
 ## Provided metrics
 

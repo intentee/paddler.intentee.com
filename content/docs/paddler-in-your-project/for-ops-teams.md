@@ -15,8 +15,8 @@ Paddler is self-contained in a single binary, which contains both `balancer` and
 - The balancer exposes:
     - Inference service (by default on port `8061`) - generates tokens, embeddings, and other inference-related tasks (to be used by the product teams)
     - Management service (by default on port `8060`) - needs to be protected and accessed only internally; allows to swap models, manage agents, etc
-    - Optionally: web admin panel (by default on port `8062`)
-- The agents expose no APIs, need only an egress connection to the management service
+    - Optional web admin panel (we use port `8062` in the examples)
+- The agents expose no APIs, connect to the management service and need access to their model files
 
 Let's go through each of them.
 
@@ -34,7 +34,7 @@ Management service is what controls the whole Paddler setup. Agents establish a 
 
 Running the web admin panel is optional, but it gives a convenient way to view and test your Paddler setup, manage the models, and observe any potential issues.
 
-Because the web admin panel shows the status of basically everything in your Paddler setup, it needs to be able to have access to the Management service, Inference service, and the Agents.
+The browser running the panel needs access to the management service for cluster status and configuration, and to the inference service for test prompts. Agent status comes through the balancer. The browser doesn't connect directly to each agent.
 
 ## Agents
 

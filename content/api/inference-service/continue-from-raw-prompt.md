@@ -9,17 +9,9 @@ name = "api_pages"
 parent = "api/inference-service/index"
 +++
 
-<Note>
-    This endpoint is here only as a fail-safe, workaround, just-in-case solution to handle some edge-cases we possibly didn't consider in Paddler.
-</Note>
+Use this endpoint when your client has already formatted the complete prompt. Paddler passes it directly to the model without applying a chat template.
 
-This endpoint allows you to send a raw prompt to the LLM without applying any chat templates and receive tokens in response.
-
-Not applying the chat template means that whatever you pass as the raw prompt, Paddler will send directly to the LLM.
-
-Generally, use the other endpoint to generate completions ([Continue from conversation history](api/inference-service/continue-from-conversation-history)), because they are much safer, and guarantee any kind of quality of the response. 
-
-If you need to force your own chat template, prefer to do that through the [Balancer desired state endpoint](api/management-service/put-balancer-desired-state) instead.
+For chat, use [Continue from conversation history](api/inference-service/continue-from-conversation-history) so Paddler applies the model's template. You can also [override the template](api/management-service/put-balancer-desired-state) for the cluster.
 
 ## Endpoint
 

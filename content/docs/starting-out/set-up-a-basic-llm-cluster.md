@@ -8,52 +8,53 @@ name = "documentation_pages"
 parent = "docs/starting-out/index"
 +++
 
-Before we dive into internals, let's set up a basic LLM cluster.
-
-This will help you see how simple it is to get started with LLMs in a distributed environment with Paddler.
-
-To get started, you do not need multiple devices; we can run everything on your local machine.
+Let's run a balancer and one agent on your computer, load a small model and ask it a question.
 
 ## Prerequisites
-Make sure you have the Paddler binary on your local machine (see the [Installation](docs/introduction/installation) page for more details).
+
+[Install Paddler](docs/introduction/installation) and open two terminals. Run `paddler --help` in each to check that both can find the binary. You'll need access to Hugging Face for the first model download.
 
 ## Starting a basic cluster
-To start a basic cluster, you only need two things: the Paddler's balancer and a single agent.
 
-If you're curious about all of the possible options you can configure when starting the balancer, you can run the `paddler balancer --help` command to have them listed in your terminal. For now, however, we will keep things simple and start the balancer with its default configuration.
-
-To start the balancer, run the following command in your terminal:
+In **terminal 1**, start the balancer. Leave it running while you follow the rest of the guide.
 
 ```bash
-paddler balancer --inference-addr 127.0.0.1:8061 --management-addr 127.0.0.1:8060
-````
-
-Starting the balancer this way starts two services that are minimally required to run Paddler's balancer:
-- The inference service (used by applications that connect to it to obtain tokens or embeddings)
-- The management service (which controls the whole Paddler setup). Take note of the management service's address and port - we will need them later when starting the agent.
-
-To complete the basic cluster setup, we need to start an agent that will connect to the balancer. Running `paddler agent --help` will show you all the available options for the agent. 
-There aren't many of them, and you only need to provide the following two when starting the agent: the management service's address and port, and the number of slots. 
-
-When starting the balancer, we set the management service port to 8060, so this is what we'll use to tell the agent where to connect. The number of slots is the number of concurrent requests we want the agent to handle. Let's start with 2. With that, we can start the agent with the following command:
-
-```bash
-paddler agent --management-addr 127.0.0.1:8060 --slots 2
+paddler balancer --inference-addr 127.0.0.1:8061 \
+  --management-addr 127.0.0.1:8060 \
+  --web-admin-panel-addr 127.0.0.1:8062
 ```
 
-You can also name your agent. The name is optional and it's not used anywhere by Paddler's algorithms, but it's a convenient way to identify the agent when using Paddler's API or the web admin panel. You can set it with the `--name` option when running the agent, like this:
+All three addresses are local to your computer.
+
+- Applications send prompts to the **inference service** on port `8061`.
+- Agents connect to the **management service** on port `8060`.
+- You can manage the cluster in the **web admin panel** on port `8062`.
+
+In **terminal 2**, start the agent and leave it running too.
 
 ```bash
 paddler agent --management-addr 127.0.0.1:8060 --slots 2 --name my-agent
 ```
 
-Now you have a basic LLM cluster running on your local machine!
+Each slot handles one request at a time, so this agent can work on two requests at once. The name is optional. It helps you recognize the agent in the panel and API.
+
+Use `paddler balancer --help` or `paddler agent --help` to see all the options for each role.
 
 ## Viewing your cluster
-You can manage your Paddler cluster via API or a web admin panel. The web admin panel is a convenient way to see the status of your agents, set up the models, and more. You can enable the web admin panel by starting the balancer with the `--web-admin-panel-addr` flag followed by the address and port where you want to access it. In our case, let's start the panel on port 8062:
 
-```bash
-paddler balancer --inference-addr 127.0.0.1:8061 --management-addr 127.0.0.1:8060 --web-admin-panel-addr 127.0.0.1:8062
-```
+Open the [web admin panel](http://127.0.0.1:8062) and look for `my-agent` on the Dashboard. If it's missing, check that both processes are running and that their management addresses match.
 
-Now, you can view your basic cluster in your web browser by navigating to `127.0.0.1:8062`!
+## Loading a model
+
+1. Open **Model** and paste this Hugging Face file URL into the model field:
+   `https://huggingface.co/Qwen/Qwen3-0.6B-GGUF/blob/main/Qwen3-0.6B-Q8_0.gguf`
+2. Select **Use the chat template provided by the model** and apply your changes.
+3. Return to the Dashboard. Wait for the agent to download and load the model. Check that the model appears next to `my-agent` and open **Issues** if the agent reports a problem.
+
+## Sending your first prompt
+
+Open **Prompt**, type “What is the capital of Poland?” and send it. You should see a reply appear as the agent generates tokens.
+
+You can also try the same request from a third terminal using [the inference API](docs/starting-out/generating-tokens-and-embeddings).
+
+Leave the processes running to [explore the web admin panel](docs/starting-out/using-web-admin-panel). To stop them, press `Ctrl+C` in each terminal. By default, the balancer forgets its configuration when it stops. To keep it across restarts, [use a state database](docs/starting-out/running-the-balancer-with-state-database).

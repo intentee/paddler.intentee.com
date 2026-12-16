@@ -9,10 +9,10 @@ name = "api_pages"
 parent = "api/introduction/index"
 +++
 
-Paddler is divided into two services: the Inference service and the Management service. Each service has its own API and uses a separate address.
+Your application sends prompts to the **inference service**. Use the **management service** to configure your cluster. The examples below use Paddler's default local addresses.
 
-The Inference service provides tokens and embeddings. You can send requests to the Inference service through either WebSocket or REST.
+- **Inference** (`http://127.0.0.1:8061`). Send [chat messages](api/inference-service/continue-from-conversation-history) or [raw prompts](api/inference-service/continue-from-raw-prompt) over HTTP or [WebSocket](api/inference-service/websocket-endpoint). Use HTTP for [embedding batches](api/inference-service/generate-embedding-batch).
+- **Management** (`http://127.0.0.1:8060`). Use HTTP to [list agents](api/management-service/get-agents), read model metadata or [update the desired state](api/management-service/put-balancer-desired-state). The management WebSocket is reserved for agents.
+- **OpenAI compatibility** (optional). Enable a separate address with `--compat-openai-addr` to use [OpenAI-style endpoints](docs/migrating-to-paddler/openai-compatibility).
 
-The Management service manages the whole Paddler setup (get the list of registered agents, model metadata, specify the balancer's desired state, etc.). It is managed through REST.
-
-Although the Management service does offer a WebSocket connection, it is reserved for agents to maintain a persistent connection with the balancer. We don't document it here since it's intended only for internal use.
+If you're just getting started, [set up a cluster and load a model](docs/starting-out/set-up-a-basic-llm-cluster), then [read your first token stream](api/introduction/streaming-tokens).
