@@ -25,7 +25,8 @@ The web admin panel consists of the following sections:
 
 ### Dashboard
 
-<Figure 
+<Figure
+    loading="eager"
     alt="Paddler dashboard"
     src="resources/media/using-web-admin-panel/paddler-dashboard.avif"
     width="2316" height="773"

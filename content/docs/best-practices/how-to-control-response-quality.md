@@ -21,7 +21,8 @@ Many models come with the chat template built in. If that's the case, Paddler wi
 
 First, we'll navigate to the [model file's page on Hugging Face](https://huggingface.co/unsloth/Qwen3.6-35B-A3B-GGUF). You will see the chat template used by this model on the model card page:
 
-<Figure 
+<Figure
+    loading="eager"
     alt="Model's chat template on Hugging Face"
     src="resources/media/how-to-control-response-quality/qwen-3_6-35b-chat-template-hugging-face.avif"
     width="3442" height="1980"

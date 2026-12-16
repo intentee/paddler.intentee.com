@@ -19,10 +19,12 @@ For the local example, open **Model** and set **Base Model URI** to `https://hug
 
 In the "Model" section, check the `enable_embeddings` checkbox at the bottom of the inference parameters list. You can also select the pooling type from the dropdown. Next, apply your changes.
 
-<Figure 
+<Figure
+    loading="eager"
     alt="Enabling embeddings and selecting a pooling type in the Model section"
     src="resources/media/how-to-enable-embeddings/enable-embeddings-web.avif"
-    width="512" height="512"
+    width="1254" height="1640"
+    display_width="512"
 />
 
 ## Enable embeddings through the API

@@ -23,7 +23,8 @@ To use multimodal capabilities, you need a model that supports vision and its co
 
 In the "Model" section, you will see the "Multimodal Projection URI" field below the main (so-called "base") model URI field. Provide the projection file relevant to the base model in the same way as the base model: either as a link to Hugging Face or a local file path. 
 
-<Figure 
+<Figure
+    loading="eager"
     alt="Providing the Multimodal Projection URI in the web admin panel"
     src="resources/media/using-multimodal-models/mmproj-input.avif"
     width="2424" height="1464"

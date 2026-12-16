@@ -15,7 +15,8 @@ One person starts the cluster and chooses the model. Other people on the same ne
 
 [Install the desktop app](docs/desktop-app/installation) and open it. Choose **Start a cluster** to run the balancer or **Join a cluster** to run an agent.
 
-<Figure 
+<Figure
+    loading="eager"
     alt="The home screen of Paddler's desktop application"
     src="resources/media/desktop-app/home-screen.avif"
     width="1824" height="1368"

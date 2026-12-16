@@ -13,3 +13,39 @@
   font-style: italic;
   font-display: swap;
 }
+
+/* Widths weighted by character frequency in the docs. Vertical overrides
+   use Inter's ascent and descent divided by the fallback scale. */
+@font-face {
+  font-family: "Inter Fallback";
+  src: local("Arial"), local("Liberation Sans");
+  size-adjust: 106.845%;
+  ascent-override: 90.668%;
+  descent-override: 22.576%;
+  line-gap-override: 0%;
+  unicode-range:
+    U+0000-00FF, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212;
+}
+@font-face {
+  font-family: "Inter Fallback";
+  src: local("Arial Italic"), local("Liberation Sans Italic");
+  font-style: italic;
+  size-adjust: 107.405%;
+  ascent-override: 90.196%;
+  descent-override: 22.458%;
+  line-gap-override: 0%;
+  unicode-range:
+    U+0000-00FF, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212;
+}
+
+@font-face {
+  font-family: "Inter Fallback";
+  src: local("Arial Bold"), local("Liberation Sans Bold");
+  font-weight: 600 900;
+  size-adjust: 101.5%;
+  ascent-override: 95.44%;
+  descent-override: 23.76%;
+  line-gap-override: 0%;
+  unicode-range:
+    U+0000-00FF, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212;
+}

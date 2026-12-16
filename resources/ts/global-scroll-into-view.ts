@@ -1,4 +1,4 @@
-// Keep the current article visible without scrolling the document past an anchor.
+// Reveal the current article only when the reader opens the mobile menu.
 function revealCurrentArticle() {
   const link = document.querySelector<HTMLElement>(
     ".documentation-page__menu__link--active",
@@ -28,7 +28,6 @@ function initializeArticleMenu() {
       toggle.focus();
     }
   });
-  revealCurrentArticle();
 }
 
 if (document.readyState === "loading") {

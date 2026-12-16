@@ -177,6 +177,8 @@
   }
   .documentation-page__menu__title::after {
     content: "↓";
+    width: 1em;
+    text-align: right;
   }
   .documentation-page__menu__content {
     display: none;

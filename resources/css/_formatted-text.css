@@ -67,6 +67,7 @@
   padding: 0.3rem 0.65rem 0.3rem 1rem;
   font:
     600 0.8125rem/1.5 Inter,
+    "Inter Fallback",
     sans-serif;
   white-space: normal;
   background: var(--linen);

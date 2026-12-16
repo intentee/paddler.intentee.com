@@ -1,11 +1,9 @@
 // Keep the direct link usable without JavaScript or third-party frames.
 function addPlayer(video: HTMLElement) {
   const link = video.querySelector("a");
-  if (!link) return;
-  const play = document.createElement("button");
-  play.type = "button";
-  play.className = "control";
-  play.textContent = "▶ Play here";
+  const play = video.querySelector("button");
+  if (!link || !play) return;
+  play.disabled = false;
   play.addEventListener("click", () => {
     const frame = document.createElement("iframe");
     frame.title = link.textContent;
@@ -18,7 +16,6 @@ function addPlayer(video: HTMLElement) {
     play.replaceWith(frame);
     frame.focus();
   });
-  video.prepend(play);
 }
 
 function initializeVideos() {

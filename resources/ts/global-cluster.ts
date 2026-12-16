@@ -81,7 +81,16 @@ function initializeCluster(root: HTMLElement) {
     for (const agent of agents) agent.meter.value = agent.initial;
     show(initialMessage);
   });
-  controls.hidden = false;
+  send!.disabled = false;
+  reset!.disabled = false;
 }
 
-document.querySelectorAll<HTMLElement>(".cluster").forEach(initializeCluster);
+function initializeSimulations() {
+  document.querySelectorAll<HTMLElement>(".cluster").forEach(initializeCluster);
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", initializeSimulations);
+} else {
+  initializeSimulations();
+}

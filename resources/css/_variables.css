@@ -11,7 +11,7 @@
   --paper: #fffdf8;
   --tint: #f7e9ea;
   --rule: #d8d1ca;
-  --display: Inter, sans-serif;
+  --display: Inter, "Inter Fallback", sans-serif;
   --mono: "Noto Sans Mono", ui-monospace, "DejaVu Sans Mono", monospace;
   --header: 4.75rem;
   --menu: 0rem;
@@ -20,9 +20,11 @@
   --docs-width: 88rem;
   font:
     100%/1.65 Inter,
+    "Inter Fallback",
     sans-serif;
   color: var(--ink);
   background: var(--paper);
+  overflow-y: scroll;
   scroll-padding-top: calc(var(--header) + var(--menu) + 1.5rem);
 }
 @media (width < 900px) {

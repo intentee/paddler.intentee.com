@@ -11,13 +11,29 @@
   font-style: italic;
   font-display: swap;
 }
-.homepage {
-  --display: "Instrument Serif", Georgia, serif;
+/* Match the regular and italic halves of the headline separately. */
+@font-face {
+  font-family: "Instrument Fallback";
+  src: local("Times New Roman"), local("Liberation Serif");
+  size-adjust: 79%;
+  ascent-override: 125.316%;
+  descent-override: 39.241%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Instrument Fallback";
+  font-style: italic;
+  src: local("Times New Roman Italic"), local("Liberation Serif Italic");
+  size-adjust: 90.604%;
+  ascent-override: 109.266%;
+  descent-override: 34.215%;
+  line-gap-override: 0%;
 }
 .hero__art {
   position: relative;
 }
 .watercolor {
+  aspect-ratio: 800 / 731;
   display: block;
   width: 100%;
   mix-blend-mode: multiply;
@@ -55,6 +71,7 @@
   mix-blend-mode: multiply;
 }
 .homepage {
+  --display: "Instrument Serif", "Instrument Fallback", Georgia, serif;
   width: min(var(--width), 100% - 2 * var(--gutter));
   margin-inline: auto;
   font-size: 1.125rem;

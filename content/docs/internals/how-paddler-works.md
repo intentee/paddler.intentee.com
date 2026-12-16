@@ -18,7 +18,8 @@ An **agent** runs the model with llama.cpp. One agent can handle several request
 
 ## The flow
 
-<Figure 
+<Figure
+    loading="eager"
     alt="How Paddler works"
     src="resources/media/how-paddler-works/how-paddler-works.avif"
     width="2824" height="1872"

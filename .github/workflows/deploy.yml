@@ -30,13 +30,23 @@ jobs:
         with:
           tool: poet@0.6.2
 
+      - name: Install image tools
+        run: |
+          if ! command -v ffmpeg >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y --no-install-recommends ffmpeg
+          fi
+
       - name: Build with Poet
         run: make public
+
+      - name: Stage referenced assets
+        run: python3 scripts/stage-pages.py "$RUNNER_TEMP/paddler-pages"
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: ./public
+          path: ${{ runner.temp }}/paddler-pages
 
   deploy:
     environment:

@@ -9,7 +9,8 @@ fn template(context, props, content) {
             <p>We started Paddler at <a href="https://intentee.com/">Intentee</a> to run language models on our own hardware. Since then, people have tried it on machines we don’t own, sent us bug reports and helped us make it work in more places.</p>
           </div>
           <figure>
-            <img width="720" height="540" src={context.assets.file("resources/media/fosdem/pin.webp")} alt="A pin with the smiling Paddler mascot on its Intentee backing card." />
+            <ResponsiveImage width="720" height="540" loading="eager"
+              sizes="(width < 700px) 18rem, min(28vw, 18rem)" src="resources/media/fosdem/pin.webp" alt="A pin with the smiling Paddler mascot on its Intentee backing card." />
             <figcaption>We brought pins to FOSDEM!</figcaption>
           </figure>
         </header>

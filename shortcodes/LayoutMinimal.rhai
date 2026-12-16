@@ -1,3 +1,18 @@
+// Poet preloads every font referenced by a stylesheet. The browser can
+// request captions and body italics on demand where they are actually used.
+fn page_assets(tags) {
+  let result = "";
+  for tag in tags.split(">") {
+    if tag == "" { continue; }
+    if tag.starts_with("<link rel=\"preload\"") &&
+        (tag.contains("/caveat-") || tag.contains("/inter-latin-wght-italic_")) {
+      continue;
+    }
+    result += tag + ">";
+  }
+  result
+}
+
 fn template(context, props, content) {
   context.assets.add("resources/css/layout-minimal.css");
 
@@ -36,7 +51,7 @@ fn template(context, props, content) {
             `${context.front_matter.title} - ${base_title}`
           }
         }</title>
-        {context.assets.render()}
+        {page_assets(context.assets.render())}
       </head>
       <body>
         <div class="page">
@@ -87,11 +102,11 @@ fn template(context, props, content) {
               href="https://github.com/intentee/paddler"
               target="_blank"
             >
-              <img alt="GitHub" src={context.assets.file("resources/media/logo-github.svg")}><span aria-hidden="true">GitHub ↗</span>
+              <img width="24" height="24" alt="GitHub" src={context.assets.file("resources/media/logo-github.svg")}><span aria-hidden="true">GitHub ↗</span>
             </a>
           </nav>
           <main class="page-main">
-            {content}
+            <Examples>{content}</Examples>
           </main>
           <footer class="page-footer">
             <p>
@@ -102,31 +117,31 @@ fn template(context, props, content) {
                 href="https://bsky.app/profile/intentee.bsky.social"
                 target="_blank"
               >
-                <img alt="Bluesky" src={context.assets.file("resources/media/logo-bluesky.svg")}>
+                <img width="568" height="501" alt="Bluesky" src={context.assets.file("resources/media/logo-bluesky.svg")}>
               </a>
               <a
                 href="https://discord.gg/92x3Z8a4gj"
                 target="_blank"
               >
-                <img alt="Discord" src={context.assets.file("resources/media/logo-discord.svg")}>
+                <img width="1266" height="960" alt="Discord" src={context.assets.file("resources/media/logo-discord.svg")}>
               </a>
               <a
                 href="https://www.linkedin.com/company/intentee"
                 target="_blank"
               >
-                <img alt="LinkedIn" src={context.assets.file("resources/media/logo-linkedin.svg")}>
+                <img width="800" height="800" alt="LinkedIn" src={context.assets.file("resources/media/logo-linkedin.svg")}>
               </a>
               <a
                 href="https://x.com/intentee"
                 target="_blank"
               >
-                <img alt="X" src={context.assets.file("resources/media/logo-x.svg")}>
+                <img width="1200" height="1227" alt="X" src={context.assets.file("resources/media/logo-x.svg")}>
               </a>
               <a
                 href="https://www.youtube.com/@intentee"
                 target="_blank"
               >
-                <img alt="YouTube" src={context.assets.file("resources/media/logo-yt.svg")}>
+                <img width="1184" height="817" alt="YouTube" src={context.assets.file("resources/media/logo-yt.svg")}>
               </a>
             </div>
           </footer>

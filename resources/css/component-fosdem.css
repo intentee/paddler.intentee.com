@@ -5,6 +5,14 @@
   font-weight: 400 700;
   font-display: swap;
 }
+@font-face {
+  font-family: "Caveat Fallback";
+  src: local("Arial"), local("Liberation Sans");
+  size-adjust: 76.139%;
+  ascent-override: 126.085%;
+  descent-override: 39.402%;
+  line-gap-override: 0%;
+}
 .fosdem {
   margin: 3.5rem auto;
   max-width: 62rem;
@@ -25,6 +33,7 @@
   text-align: center;
   font:
     600 clamp(1.05rem, 2vw, 1.55rem) / 1.4 Caveat,
+    "Caveat Fallback",
     sans-serif;
   text-decoration: none;
   border: 1px solid var(--ink);
@@ -79,6 +88,7 @@
   max-width: 46rem;
   font:
     0.8125rem/1.6 Inter,
+    "Inter Fallback",
     sans-serif;
   text-align: center;
   color: var(--muted);

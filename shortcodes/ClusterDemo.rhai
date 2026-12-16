@@ -26,10 +26,10 @@ fn template(context, props, content) {
           </div>
         </div>
         <p role="status">One slot is free on agent-2. The next request goes there.</p>
-        <div class="cluster__controls" hidden>
+        <div class="cluster__controls">
           <small>Try sending two requests quickly. This demo skips queue timeouts.</small>
-          <button type="button" class="control control--primary">Send a test request</button>
-          <button type="button" class="control">Reset</button>
+          <button disabled type="button" class="control control--primary">Send a test request</button>
+          <button disabled type="button" class="control">Reset</button>
         </div>
       </div>
     </section>

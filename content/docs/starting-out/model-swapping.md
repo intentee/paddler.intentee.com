@@ -17,7 +17,8 @@ Save the [current configuration](api/management-service/get-balancer-desired-sta
 
 In the "Model" section, change the "Base Model URI" (and the "Multimodal Projection URI", if you use multimodal models) to the new model, then click "Apply changes". The agents switch automatically.
 
-<Figure 
+<Figure
+    loading="eager"
     alt="Swapping models in the web admin panel"
     src="resources/media/model-swapping/swapping-model-web-admin-panel.avif"
     width="2028" height="1794"

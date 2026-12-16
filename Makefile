@@ -13,7 +13,11 @@ node_modules: package-lock.json
 	npm install --from-lockfile
 	touch node_modules
 
-public: node_modules
+.PHONY: images public
+images:
+	bash scripts/prepare-images.sh
+
+public: node_modules images
 	./jarmuz-make-static-pages.mjs
 
 # -----------------------------------------------------------------------------
@@ -29,5 +33,5 @@ fmt: node_modules
 	./jarmuz-fmt.mjs
 
 .PHONY: watch
-watch: node_modules
+watch: node_modules images
 	./jarmuz-watch.mjs

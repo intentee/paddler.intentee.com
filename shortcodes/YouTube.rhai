@@ -3,6 +3,7 @@ fn template(context, props, content) {
 
   component {
     <div class="video" data-youtube={props.id}>
+      <button class="control" type="button" disabled>▶ Play here</button>
       <a href={"https://www.youtube.com/watch?v=" + props.id}>{props.title} on YouTube</a>
     </div>
   }

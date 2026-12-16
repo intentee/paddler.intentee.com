@@ -10,7 +10,8 @@ parent = "docs/desktop-app/index"
 
 Use the desktop app to start a cluster or join one without a terminal. You can try it on one computer or share the work across machines on a trusted network.
 
-<Figure 
+<Figure
+    loading="eager"
     alt="The home screen of Paddler's desktop application"
     src="resources/media/desktop-app/home-screen.avif"
     width="1824" height="1368"

@@ -171,6 +171,7 @@
   border-radius: 0.8rem 26% 0.8rem 18%;
   font:
     620 0.95rem/1.4 Inter,
+    "Inter Fallback",
     sans-serif;
   color: var(--ink);
   background: var(--lilac);
@@ -201,4 +202,11 @@
 }
 .page:not(:has(.homepage)) .formatted-text h2 {
   font-size: clamp(1.45rem, 2.1vw, 1.75rem);
+}
+
+@media (scripting: none) {
+  .video button,
+  .example-bar button {
+    display: none;
+  }
 }

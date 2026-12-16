@@ -7,16 +7,17 @@ fn template(context, props, content) {
     <div class="fosdem">
       <div class="snapshots">
         <a href={recording + "#t=5"}>
-          <img width="640" height="360" src={context.assets.file("resources/media/fosdem/title.webp")} alt="Our hand-drawn title slide for A Year of Self-Hosted LLMs." />
+          <img loading="lazy" width="640" height="360" src={context.assets.file("resources/media/fosdem/title.webp")} alt="Our hand-drawn title slide for A Year of Self-Hosted LLMs." />
           <span>Back in Brussels!</span>
         </a>
         <a href={selfie}>
-          <img width="960" height="720" loading="lazy" src={selfie} alt="The three of us taking a selfie in the hall at FOSDEM." />
+          <ResponsiveImage width="960" height="720"
+              sizes="auto, 18rem" src="resources/media/fosdem/selfie.webp" alt="The three of us taking a selfie in the hall at FOSDEM." />
           <span>That’s us!</span>
-          <img class="snapshots__heart" src={context.assets.file("resources/media/fosdem/heart.webp")} alt="" />
+          <img class="snapshots__heart" loading="lazy" width="400" height="400" src={context.assets.file("resources/media/fosdem/heart.webp")} alt="" />
         </a>
         <a href={recording + "#t=1060"}>
-          <img width="640" height="360" src={context.assets.file("resources/media/fosdem/community.webp")} alt="Four smiling stick figures holding hands beside a door. The slide reads “When you leave this room…”" />
+          <img loading="lazy" width="640" height="360" src={context.assets.file("resources/media/fosdem/community.webp")} alt="Four smiling stick figures holding hands beside a door. The slide reads “When you leave this room…”" />
           <span>Thanks for coming!</span>
         </a>
       </div>

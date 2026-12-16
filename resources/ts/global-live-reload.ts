@@ -1,72 +1,23 @@
-import { Idiomorph } from "idiomorph";
+const RECONNECT_DELAY = 1000;
+let currentHTML: string | undefined;
 
-const DEBOUNCE_MILLIS = 1000;
-const DOCTYPE = "<!DOCTYPE html>";
-
-const poetLiveReloadSymbol = Symbol("POET_LIVE_RELOAD");
-
-let currentLiveReloadPath: string = window.location.pathname;
-let intendsClose = false;
-let liveReloadSocket: null | WebSocket = null;
-
-function onUpdatedHTML(updatedHTML: string) {
-  if (updatedHTML.startsWith(DOCTYPE)) {
-    updatedHTML = updatedHTML.substring(DOCTYPE.length);
-  }
-
-  Idiomorph.morph(document.documentElement, updatedHTML, {
-    head: {
-      style: "morph",
-    },
-  });
-}
-
-function keepSocketAlive() {
-  liveReloadSocket = new WebSocket(
-    `/api/v1/live_reload${currentLiveReloadPath}`,
+function connectLiveReload() {
+  const socket = new WebSocket(
+    "/api/v1/live_reload" + window.location.pathname,
   );
 
-  liveReloadSocket.onclose = function (event) {
-    if (!intendsClose) {
-      console.warn("[poet] live reload socket closed", event);
+  socket.onmessage = (event: MessageEvent<string>) => {
+    // Poet sends the current page on connection. Applying that markup again
+    // would disable controls that the page has already initialized.
+    if (currentHTML === undefined) {
+      currentHTML = event.data;
+    } else if (currentHTML !== event.data) {
+      // Re-run the page's normal initialization on a real edit.
+      window.location.reload();
     }
-
-    liveReloadSocket = null;
-
-    if (!intendsClose) {
-      setTimeout(keepSocketAlive, DEBOUNCE_MILLIS);
-    } else {
-      setTimeout(keepSocketAlive);
-    }
-
-    intendsClose = false;
   };
 
-  liveReloadSocket.onmessage = function (event) {
-    let updatedHTML = event.data.trim();
-
-    onUpdatedHTML(updatedHTML);
-  };
-
-  liveReloadSocket.onerror = function (event) {
-    console.error("[poet] live reload socket failed", event);
-
-    liveReloadSocket?.close();
-  };
+  socket.onclose = () => window.setTimeout(connectLiveReload, RECONNECT_DELAY);
 }
 
-function setupLiveReload() {
-  if ((globalThis as unknown as any)[poetLiveReloadSymbol]) {
-    return;
-  }
-
-  (globalThis as unknown as any)[poetLiveReloadSymbol] = true;
-
-  console.log("[poet] setting up live reload");
-
-  currentLiveReloadPath = window.location.pathname;
-
-  keepSocketAlive();
-}
-
-setupLiveReload();
+connectLiveReload();
